@@ -26,7 +26,11 @@ const TABLES = {
 // 合法選項白名單（防止惡意請求塞入無效值）
 const VALID_GENERATIONS = new Set(['Z3', 'E85', 'E86', 'E89', 'G29']);
 const VALID_DRIVE_MODES = new Set(['z_car', 'family_car']);
-const VALID_MONTHS = new Set(['2027-01', '2027-02', '2027-03']);
+const VALID_MONTHS = new Set([
+  '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06',
+  '2027-07', '2027-08', '2027-09', '2027-10', '2027-11', '2027-12'
+]);
+const MAX_MONTH_SELECTIONS = 3;
 const VALID_REGIONS = new Set(['北部', '中部', '南部']);
 const VALID_SPONSOR_AMOUNTS = new Set([1000, 3000, 5000, 10000, 20000]);
 
@@ -263,6 +267,11 @@ async function handleVoteAction(body) {
   }
   if (months.length === 0) {
     const err = new Error('請至少勾選一個 2027 年可配合月份。');
+    err.statusCode = 400;
+    throw err;
+  }
+  if (months.length > MAX_MONTH_SELECTIONS) {
+    const err = new Error(`2027 年月份複選最多只能選擇 ${MAX_MONTH_SELECTIONS} 個月。`);
     err.statusCode = 400;
     throw err;
   }
