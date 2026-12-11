@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#06070b">
   <title>2027 全台 BMW Z4 & Z3 年度大會師｜票選暨 2 萬元抽獎登記 — THECARFOLIO 車閣</title>
   <!-- LINE 群組分享預覽卡片設定（Open Graph） -->
-  <meta name="description" content="Z3 / E85 / E86 / E89 / G29 全世代與家庭組老車友大集結！立即輸入 Z 車牌票選 2027 年 1～3 月與北中南聚會地點，同步登記現場 NT$20,000 現金抽獎資格。">
+  <meta name="description" content="Z3 / E85 / E86 / E89 / G29 全世代與家庭組老車友大集結！立即輸入 Z 車牌票選 2027 全年度（1～12 月）最佳月份與北中南聚會地點，同步登記現場 NT$20,000 現金抽獎資格。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="2027 全台 BMW Z4 / Z3 年度大會師｜地點月份票選 × 抽 2 萬現金">
-  <meta property="og:description" content="一車一票防重複！輸入家中 Z 車牌參與 2027/1～3 月與北中南地點投票，同步登記現場 NT$20,000 現金抽獎資格（也歡迎家庭組老車友參加）。">
+  <meta property="og:description" content="一車一票防重複！輸入家中 Z 車牌參與 2027 全年度月份（最多選 3 個月）與北中南地點投票，同步登記現場 NT$20,000 現金抽獎資格（也歡迎家庭組老車友參加）。">
   <!-- 載入 Inter 與 JetBrains Mono 字體，兼顧科技數據與繁體中文閱讀質感 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,7 +146,7 @@
           2027 全台 <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400">BMW Z4 / Z3</span><br class="sm:hidden"> 年度大會師
         </h1>
         <p class="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl mx-auto mb-7">
-          Z3 / E85 / E86 / E89 / G29 全世代車友大集結！也誠摯歡迎<strong class="text-white">攜家帶眷改開其他非 Z 車款（家庭組）</strong>的老車友共襄盛舉。輸入家中 Z 車牌參與 <strong class="text-white">2027 年 1～3 月</strong> 與 <strong class="text-white">北中南地點</strong> 票選，同步登記現場 <span class="text-cyan-300 font-bold">總獎金 NT$20,000 現金抽獎資格</span>。
+          Z3 / E85 / E86 / E89 / G29 全世代車友大集結！也誠摯歡迎<strong class="text-white">攜家帶眷改開其他非 Z 車款（家庭組）</strong>的老車友共襄盛舉。輸入家中 Z 車牌參與 <strong class="text-white">2027 全年度（1～12 月，最多選 3 個月）</strong> 與 <strong class="text-white">北中南地點</strong> 票選，同步登記現場 <span class="text-cyan-300 font-bold">總獎金 NT$20,000 現金抽獎資格</span>。
         </p>
 
         <!-- 截止倒數計時器：2026 年 12 月 31 日 23:59（自適應全寬防撐爆窄螢幕） -->
@@ -411,49 +411,134 @@
               </div>
             </div>
 
-            <!-- 6. 2027 舉辦月份（可複選） -->
+            <!-- 6. 2027 全年度舉辦月份（可複選，最多 3 個月） -->
             <div>
-              <div class="flex flex-wrap items-center justify-between gap-1 mb-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                 <label class="text-xs font-bold text-gray-300 tracking-wider">
-                  6. 2027 年可配合月份 <span class="text-cyan-400 font-mono">(可複選 *)</span>
+                  6. 2027 年最期待舉辦月份 <span class="text-cyan-400 font-mono">(最多選 3 個月 *)</span>
                 </label>
-                <span class="text-[11px] text-indigo-300">均優先安排正常週末，避開春節與連假</span>
+                <span id="month-selected-count" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 font-bold">已選 0 / 3</span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="month-options">
-                <label class="cursor-pointer">
+              <p class="text-[11px] text-indigo-300/90 mb-3">開放 2027 全年度投票，均優先安排正常週末並避開國定連假；每人最多可複選 3 個月份。</p>
+              <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-2.5" id="month-options">
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
                   <input type="checkbox" name="months" value="2027-01" class="peer sr-only">
-                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/35 hover:border-gray-600 transition flex sm:flex-col items-center justify-between sm:justify-center text-left sm:text-center gap-2">
-                    <div>
-                      <div class="font-mono font-extrabold text-lg text-white">2027 / 1 月</div>
-                      <div class="text-[11px] text-gray-400 mt-0.5">冬日涼爽開篷首選</div>
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                     </div>
-                    <div class="w-5 h-5 rounded-md border border-gray-600 flex items-center justify-center check-indicator flex-shrink-0">
-                      <svg class="w-3.5 h-3.5 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-                    </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">1 月</div>
+                    <div class="text-[10px] text-cyan-300/80 mt-0.5 truncate">涼爽開篷</div>
                   </div>
                 </label>
-                <label class="cursor-pointer">
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
                   <input type="checkbox" name="months" value="2027-02" class="peer sr-only">
-                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/35 hover:border-gray-600 transition flex sm:flex-col items-center justify-between sm:justify-center text-left sm:text-center gap-2">
-                    <div>
-                      <div class="font-mono font-extrabold text-lg text-white">2027 / 2 月</div>
-                      <div class="text-[11px] text-amber-300/90 mt-0.5">避開春節與 228 連假</div>
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                     </div>
-                    <div class="w-5 h-5 rounded-md border border-gray-600 flex items-center justify-center check-indicator flex-shrink-0">
-                      <svg class="w-3.5 h-3.5 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-                    </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">2 月</div>
+                    <div class="text-[10px] text-amber-300/80 mt-0.5 truncate">避春節連假</div>
                   </div>
                 </label>
-                <label class="cursor-pointer">
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
                   <input type="checkbox" name="months" value="2027-03" class="peer sr-only">
-                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/35 hover:border-gray-600 transition flex sm:flex-col items-center justify-between sm:justify-center text-left sm:text-center gap-2">
-                    <div>
-                      <div class="font-mono font-extrabold text-lg text-white">2027 / 3 月</div>
-                      <div class="text-[11px] text-gray-400 mt-0.5">初春晴朗跑山氣溫</div>
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                     </div>
-                    <div class="w-5 h-5 rounded-md border border-gray-600 flex items-center justify-center check-indicator flex-shrink-0">
-                      <svg class="w-3.5 h-3.5 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">3 月</div>
+                    <div class="text-[10px] text-cyan-300/80 mt-0.5 truncate">初春舒爽</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
+                  <input type="checkbox" name="months" value="2027-04" class="peer sr-only">
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                     </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">4 月</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5 truncate">春暖花開</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
+                  <input type="checkbox" name="months" value="2027-05" class="peer sr-only">
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">5 月</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5 truncate">留意梅雨</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
+                  <input type="checkbox" name="months" value="2027-06" class="peer sr-only">
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">6 月</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5 truncate">初夏偏熱</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
+                  <input type="checkbox" name="months" value="2027-07" class="peer sr-only">
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">7 月</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5 truncate">盛夏高溫</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
+                  <input type="checkbox" name="months" value="2027-08" class="peer sr-only">
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">8 月</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5 truncate">盛夏暑假</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
+                  <input type="checkbox" name="months" value="2027-09" class="peer sr-only">
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">9 月</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5 truncate">初秋轉涼</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
+                  <input type="checkbox" name="months" value="2027-10" class="peer sr-only">
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">10 月</div>
+                    <div class="text-[10px] text-cyan-300/80 mt-0.5 truncate">秋高氣爽</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
+                  <input type="checkbox" name="months" value="2027-11" class="peer sr-only">
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">11 月</div>
+                    <div class="text-[10px] text-cyan-300/80 mt-0.5 truncate">絕佳開篷</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer month-card-label transition-opacity duration-200">
+                  <input type="checkbox" name="months" value="2027-12" class="peer sr-only">
+                  <div class="p-2.5 sm:p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_12px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center relative">
+                    <div class="w-4 h-4 rounded border border-gray-600 flex items-center justify-center check-indicator absolute top-2 right-2">
+                      <svg class="w-3 h-3 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div class="font-mono font-extrabold text-sm sm:text-base text-white pr-3 sm:pr-0">12 月</div>
+                    <div class="text-[10px] text-cyan-300/80 mt-0.5 truncate">歲末同歡</div>
                   </div>
                 </label>
               </div>
@@ -699,12 +784,12 @@
             </div>
           </div>
 
-          <!-- 2027 年 1～3 月得票數與百分比 -->
+          <!-- 2027 全年度 1～12 月得票數與百分比 -->
           <div class="mb-6">
             <div class="flex items-center justify-between text-xs font-bold text-gray-200 mb-3">
-              <span>📅 2027 月份意願（複選可配合率）</span>
+              <span>📅 2027 全年度月份意願（每人限選 3 票）</span>
             </div>
-            <div id="month-bars-container" class="space-y-3.5">
+            <div id="month-bars-container" class="grid grid-cols-2 gap-x-4 gap-y-3">
               <!-- 由 JS 動態渲染 -->
             </div>
           </div>
@@ -1004,6 +1089,11 @@
 
     const API_ENDPOINT = '/api/z4-meet';
     const DEADLINE_ISO = '2026-12-31T23:59:59+08:00';
+    const MAX_MONTH_SELECTIONS = 3;
+    const ALL_MONTH_KEYS = [
+      '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06',
+      '2027-07', '2027-08', '2027-09', '2027-10', '2027-11', '2027-12'
+    ];
 
     let isLiveBackend = false;
     let pendingOverwritePayload = null;
@@ -1101,23 +1191,64 @@
     function bindCheckboxVisualSync() {
       const monthInputs = document.querySelectorAll('input[name="months"]');
       monthInputs.forEach(input => {
-        const updateBox = () => {
-          const card = input.nextElementSibling;
-          const box = card.querySelector('.check-indicator');
-          const icon = box.querySelector('svg');
-          if (input.checked) {
-            box.classList.add('bg-cyan-500/20', 'border-cyan-400');
-            box.classList.remove('border-gray-600');
-            icon.classList.remove('hidden');
-          } else {
-            box.classList.remove('bg-cyan-500/20', 'border-cyan-400');
-            box.classList.add('border-gray-600');
-            icon.classList.add('hidden');
+        input.addEventListener('change', () => {
+          const checkedCount = document.querySelectorAll('input[name="months"]:checked').length;
+          if (checkedCount > MAX_MONTH_SELECTIONS) {
+            input.checked = false;
+            const container = document.getElementById('month-options');
+            if (container) triggerShake(container);
+            showToast(`最多只能複選 ${MAX_MONTH_SELECTIONS} 個月份，若要更換請先取消其中一個！`, 'amber');
           }
-        };
-        input.addEventListener('change', updateBox);
-        updateBox();
+          syncMonthCheckboxUI();
+        });
       });
+      syncMonthCheckboxUI();
+    }
+
+    function syncMonthCheckboxUI() {
+      const monthInputs = document.querySelectorAll('input[name="months"]');
+      const checkedCount = document.querySelectorAll('input[name="months"]:checked').length;
+      const counterEl = document.getElementById('month-selected-count');
+
+      if (counterEl) {
+        counterEl.textContent = `已選 ${checkedCount} / ${MAX_MONTH_SELECTIONS}`;
+        if (checkedCount >= MAX_MONTH_SELECTIONS) {
+          counterEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 font-bold';
+        } else {
+          counterEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 font-bold';
+        }
+      }
+
+      monthInputs.forEach(input => {
+        const label = input.closest('.month-card-label');
+        const card = input.nextElementSibling;
+        const box = card.querySelector('.check-indicator');
+        const icon = box.querySelector('svg');
+        if (input.checked) {
+          box.classList.add('bg-cyan-500/20', 'border-cyan-400');
+          box.classList.remove('border-gray-600');
+          icon.classList.remove('hidden');
+          if (label) label.classList.remove('opacity-45');
+        } else {
+          box.classList.remove('bg-cyan-500/20', 'border-cyan-400');
+          box.classList.add('border-gray-600');
+          icon.classList.add('hidden');
+          // 已選滿 3 個月時，微微淡化未選月份以清楚提示已達上限
+          if (label) {
+            if (checkedCount >= MAX_MONTH_SELECTIONS) {
+              label.classList.add('opacity-45');
+            } else {
+              label.classList.remove('opacity-45');
+            }
+          }
+        }
+      });
+    }
+
+    function formatMonthLabel(code, slashStyle = false) {
+      const m = String(code || '').match(/^(\d{4})-0?(\d{1,2})$/);
+      if (!m) return String(code || '');
+      return slashStyle ? `${m[1]}/${m[2]}月` : `${m[1]}年${m[2]}月`;
     }
 
     function adjustGuests(delta) {
@@ -1201,7 +1332,8 @@
       let zCarCount = 0;
       let familyCarCount = 0;
       const genCounts = { Z3: 0, E85: 0, E86: 0, E89: 0, G29: 0 };
-      const monthCounts = { '2027-01': 0, '2027-02': 0, '2027-03': 0 };
+      const monthCounts = {};
+      ALL_MONTH_KEYS.forEach(key => { monthCounts[key] = 0; });
       const regionCounts = { '北部': 0, '中部': 0, '南部': 0 };
 
       votes.forEach(v => {
@@ -1236,12 +1368,12 @@
       });
 
       // 渲染月份長條圖
+      // 渲染 2027 全年度 12 個月雙欄長條圖
       const maxMonthVotes = Math.max(...Object.values(monthCounts), 0);
-      const monthMeta = [
-        { key: '2027-01', label: '2027 年 1 月' },
-        { key: '2027-02', label: '2027 年 2 月（避連假）' },
-        { key: '2027-03', label: '2027 年 3 月' }
-      ];
+      const monthMeta = ALL_MONTH_KEYS.map((key, idx) => ({
+        key,
+        label: `${idx + 1} 月`
+      }));
 
       document.getElementById('month-bars-container').innerHTML = monthMeta.map(item => {
         const count = monthCounts[item.key];
@@ -1249,17 +1381,17 @@
         const isLeading = count > 0 && count === maxMonthVotes;
         return `
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
-              <div class="flex items-center space-x-1.5 min-w-0">
-                <span class="font-bold text-gray-200 truncate">${item.label}</span>
-                ${isLeading ? '<span class="text-[9px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-1.5 py-0.5 rounded flex-shrink-0">LEADING</span>' : ''}
+            <div class="flex items-center justify-between gap-1 text-[11px] sm:text-xs mb-1">
+              <div class="flex items-center space-x-1 min-w-0">
+                <span class="font-mono font-bold ${isLeading ? 'text-cyan-300' : 'text-gray-200'}">${item.label}</span>
+                ${isLeading ? '<span class="text-[9px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-1 py-0.5 rounded leading-none flex-shrink-0">TOP</span>' : ''}
               </div>
-              <div class="font-mono text-gray-300 whitespace-nowrap flex-shrink-0">
-                <strong class="text-white">${count}</strong> 票 <span class="text-cyan-400 font-bold ml-1">${pct}%</span>
+              <div class="font-mono text-[11px] text-gray-400 whitespace-nowrap flex-shrink-0">
+                <strong class="text-white">${count}</strong>票 <span class="text-cyan-400 font-bold">${pct}%</span>
               </div>
             </div>
-            <div class="w-full h-2.5 bg-[#06070b] rounded-full overflow-hidden border border-gray-800">
-              <div class="bar-fill h-full rounded-full ${isLeading ? 'bg-gradient-to-r from-cyan-400 to-indigo-500' : 'bg-cyan-700/80'}" style="width: ${pct}%"></div>
+            <div class="w-full h-2 bg-[#06070b] rounded-full overflow-hidden border border-gray-800">
+              <div class="bar-fill h-full rounded-full ${isLeading ? 'bg-gradient-to-r from-cyan-400 to-indigo-500' : 'bg-cyan-700/75'}" style="width: ${pct}%"></div>
             </div>
           </div>
         `;
@@ -1405,7 +1537,10 @@
         return showVoteError('請選擇您的 BMW Z 系列世代車型（Z3 / E85 / E86 / E89 / G29）。');
       }
       if (checkedMonths.length === 0) {
-        return showVoteError('請至少勾選一個 2027 年可配合的月份（1月、2月或3月）。');
+        return showVoteError('請至少勾選 1 個 2027 年可配合的月份（最多可複選 3 個月）。');
+      }
+      if (checkedMonths.length > MAX_MONTH_SELECTIONS) {
+        return showVoteError(`月份複選上限為 ${MAX_MONTH_SELECTIONS} 個月，請調整您的勾選項目。`);
       }
       if (!regionRadio) {
         return showVoteError('請選擇您期望的舉辦地點（北部、中部或南部）。');
@@ -1557,7 +1692,7 @@
         document.getElementById('plate-normalized-tag').classList.add('hidden');
         toggleInlineSponsor(false);
         toggleFamilyCarNote('z_car');
-        bindCheckboxVisualSync();
+        syncMonthCheckboxUI();
       } catch (err) {
         showVoteError(err.message || '送出過程發生異常，請稍後再試。');
       } finally {
@@ -1784,7 +1919,7 @@
 
     function openDuplicateModal(existingVote) {
       document.getElementById('dup-plate-text').textContent = existingVote.plate;
-      const monthsStr = (existingVote.months || []).map(m => m.replace('2027-0', '2027/').concat('月')).join('、');
+      const monthsStr = (existingVote.months || []).map(m => formatMonthLabel(m, true)).join('、');
       const modeLabel = existingVote.driveMode === 'family_car' ? '家庭組（非 Z 車到場）' : '開 Z 本車到場';
       document.getElementById('dup-old-summary').innerHTML = `
         <div class="text-gray-500 mb-1">原登記紀錄：</div>
@@ -1805,7 +1940,7 @@
         ? '家庭組報到請出示 Z 車行照照片（或與愛車合照）核對車牌，即可啟用抽獎資格！（非 Z 車請自行停放一般停車場）'
         : '請務必於車聚當天駕駛本車完成現場報到以啟用抽獎資格。';
 
-      const monthsLabel = payload.months.map(m => m.replace('2027-0', '2027年') + '月').join('、');
+      const monthsLabel = payload.months.map(m => formatMonthLabel(m, false)).join('、');
       const driveModeText = isFamilyCar
         ? '家庭組（開其他非 Z 車到場）'
         : '駕駛 Z3 / Z4 本車進主車陣';
