@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 全台 BMW Z4 & Z3 年度大會師｜票選暨 2 萬元抽獎登記 — THECARFOLIO 車閣</title>
+  <!-- 載入 Inter 與 JetBrains Mono 字體，兼顧科技數據與繁體中文閱讀質感 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'PingFang TC', 'Microsoft JhengHei', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            obsidian: '#06070b',
+            cardbg: '#0f1117',
+            cardborder: '#1f2430'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 隱藏捲軸但保留捲動功能 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 微距科技網格背景 */
+    .tech-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(31, 36, 48, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 36, 48, 0.35) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* 進度條平滑過渡 */
+    .bar-fill {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 輸入錯誤震動特效 */
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeX 0.38s ease-in-out;
+    }
+
+    /* 霓虹邊框微光呼吸效果 */
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.14); }
+      50% { box-shadow: 0 0 34px rgba(99, 102, 241, 0.28); }
+    }
+    .neon-card-glow {
+      animation: borderPulse 4s ease-in-out infinite;
+    }
+
+    /* 摺疊區域展開動畫 */
+    .collapsible-content {
+      transition: max-height 0.4s ease, opacity 0.35s ease, margin-top 0.35s ease;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#06070b] text-gray-100 font-sans selection:bg-cyan-500 selection:text-black relative overflow-x-hidden flex flex-col">
+
+  <!-- 背景環境光暈與科技網格 -->
+  <div class="fixed inset-0 tech-grid-bg pointer-events-none z-0 opacity-60"></div>
+  <div class="fixed -top-40 -left-32 w-[420px] h-[420px] bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none z-0"></div>
+  <div class="fixed top-1/3 -right-40 w-[460px] h-[460px] bg-indigo-600/15 rounded-full blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-0 left-1/3 w-[380px] h-[380px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+  <!-- 頂部導覽列（延用 THECARFOLIO 車閣主站識別） -->
+  <header class="border-b border-gray-800/70 bg-[#06070b]/85 backdrop-blur-xl sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="/" class="flex items-center space-x-3 group min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition duration-300 flex-shrink-0">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="text-sm font-extrabold tracking-widest text-white font-mono flex items-center space-x-1.5">
+            <span>THECARFOLIO</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          </div>
+          <p class="text-[9px] text-gray-400 tracking-[0.2em] uppercase font-mono truncate">車閣 · Z4 & Z3 MEET 2027</p>
+        </div>
+      </a>
+
+      <div class="flex items-center space-x-2 flex-shrink-0">
+        <!-- 資料連線狀態指示燈 -->
+        <span id="sync-status-badge" class="hidden md:inline-flex items-center space-x-1.5 text-[10px] font-mono text-cyan-400 bg-cyan-950/40 px-3 py-1.5 rounded-full border border-cyan-500/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+          <span id="sync-status-text">LIVE SYNC</span>
+        </span>
+        <!-- 頂部快速推薦場地入口 -->
+        <button type="button" onclick="openVenueModal()" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-bold tracking-wider transition flex items-center space-x-1 cursor-pointer">
+          <span>📍</span>
+          <span class="hidden sm:inline">推薦場地</span>
+        </button>
+        <!-- 頂部快速純贊助入口 -->
+        <button type="button" onclick="openSponsorModal()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wider transition flex items-center space-x-1 cursor-pointer">
+          <span>🤝</span>
+          <span>純贊助</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容容器 -->
+  <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 w-full relative z-10">
+
+    <!-- HERO 區：活動主視覺、倒數計時器、2 萬元獎金池、多軌快速入口 -->
+    <section class="mb-10 sm:mb-14">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full text-[11px] font-mono bg-cyan-950/50 text-cyan-300 border border-cyan-500/30 mb-5 tracking-widest uppercase shadow-lg shadow-cyan-500/10">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span>TAIWAN BMW Z4 & Z3 ANNUAL MEET 2027</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+          2027 全台 <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400">BMW Z4 / Z3</span> 年度大會師
+        </h1>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl mx-auto mb-7">
+          Z3 / E85 / E86 / E89 / G29 全世代車友大集結！也誠摯歡迎<strong class="text-white">攜家帶眷改開其他非 Z 車款（家庭組）</strong>的老車友共襄盛舉。輸入家中 Z 車牌參與 <strong class="text-white">2027 年 1～3 月</strong> 與 <strong class="text-white">北中南地點</strong> 票選，同步登記現場 <span class="text-cyan-300 font-bold">總獎金 NT$20,000 現金抽獎資格</span>。
+        </p>
+
+        <!-- 截止倒數計時器：2026 年 12 月 31 日 23:59 -->
+        <div class="inline-block bg-[#0f1117]/90 border border-gray-800/90 rounded-2xl px-5 py-4 sm:px-8 sm:py-5 mb-8 backdrop-blur-md shadow-2xl">
+          <div class="flex items-center justify-center space-x-2 text-[10px] sm:text-xs font-mono text-gray-400 uppercase tracking-[0.2em] mb-3">
+            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>投票與抽獎登記截止倒數 · 2026 / 12 / 31 23:59</span>
+          </div>
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 font-mono">
+            <div class="bg-[#06070b] border border-gray-800 rounded-xl px-3 py-2.5 sm:px-5 sm:py-3 min-w-[64px] sm:min-w-[84px]">
+              <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-cyan-400">00</div>
+              <div class="text-[10px] text-gray-500 mt-0.5 tracking-widest">天 DAYS</div>
+            </div>
+            <div class="bg-[#06070b] border border-gray-800 rounded-xl px-3 py-2.5 sm:px-5 sm:py-3 min-w-[64px] sm:min-w-[84px]">
+              <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-white">00</div>
+              <div class="text-[10px] text-gray-500 mt-0.5 tracking-widest">時 HRS</div>
+            </div>
+            <div class="bg-[#06070b] border border-gray-800 rounded-xl px-3 py-2.5 sm:px-5 sm:py-3 min-w-[64px] sm:min-w-[84px]">
+              <div id="cd-mins" class="text-2xl sm:text-3xl font-extrabold text-white">00</div>
+              <div class="text-[10px] text-gray-500 mt-0.5 tracking-widest">分 MIN</div>
+            </div>
+            <div class="bg-[#06070b] border border-gray-800 rounded-xl px-3 py-2.5 sm:px-5 sm:py-3 min-w-[64px] sm:min-w-[84px]">
+              <div id="cd-secs" class="text-2xl sm:text-3xl font-extrabold text-indigo-400">00</div>
+              <div class="text-[10px] text-gray-500 mt-0.5 tracking-widest">秒 SEC</div>
+            </div>
+          </div>
+          <div id="countdown-ended" class="hidden text-amber-400 font-mono font-bold text-sm py-2">
+            投票已截止，感謝全台 Z4 / Z3 車友熱烈參與！
+          </div>
+        </div>
+
+        <!-- 多軌主要 CTA 按鈕 -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+          <a href="#vote-section" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-bold text-sm tracking-widest shadow-lg shadow-cyan-500/25 transition transform hover:-translate-y-0.5 flex items-center justify-center space-x-2">
+            <span>🏁 登記車牌投票抽 2 萬</span>
+          </a>
+          <button type="button" onclick="openVenueModal()" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-[#0f1117] hover:bg-[#171b26] border border-emerald-500/40 hover:border-emerald-400 text-emerald-300 font-bold text-sm tracking-widest shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 cursor-pointer">
+            <span>📍 推薦北中南聚會場地</span>
+          </button>
+          <button type="button" onclick="openSponsorModal()" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-[#0f1117] hover:bg-[#171b26] border border-amber-500/40 hover:border-amber-400 text-amber-300 font-bold text-sm tracking-widest shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 cursor-pointer">
+            <span>🤝 我想純贊助（免投票）</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 總獎金 NT$20,000 現金抽獎池展示卡 -->
+      <div class="bg-[#0f1117]/95 border border-cyan-500/30 rounded-3xl p-5 sm:p-8 neon-card-glow relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 border-b border-gray-800/80 pb-5">
+            <div>
+              <span class="text-[11px] font-mono text-cyan-400 tracking-[0.2em] uppercase font-bold">CASH RAFFLE PRIZE POOL</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1 flex flex-wrap items-center gap-2">
+                <span>大會師現場現金總獎金池</span>
+                <span class="font-mono text-2xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">NT$ 20,000</span>
+              </h2>
+            </div>
+            <div class="inline-flex items-center space-x-2 bg-indigo-950/60 border border-indigo-500/30 px-3.5 py-2 rounded-xl text-xs text-indigo-200">
+              <span>📸</span>
+              <span>加碼福利：到場車友享 <strong>THECARFOLIO 車閣</strong> 專屬車牌追焦相簿建檔</span>
+            </div>
+          </div>
+
+          <!-- 三大現金獎項卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <!-- 頭獎 -->
+            <div class="bg-gradient-to-b from-amber-500/15 to-[#06070b] border border-amber-400/40 rounded-2xl p-5 text-center relative overflow-hidden">
+              <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-mono font-bold tracking-widest mb-2">1ST PRIZE · 頭獎</div>
+              <div class="text-3xl sm:text-4xl font-black font-mono text-amber-300 tracking-tight">NT$ 10,000</div>
+              <p class="text-xs text-gray-400 mt-1.5">現金紅包 1 名</p>
+            </div>
+            <!-- 二獎 -->
+            <div class="bg-gradient-to-b from-cyan-500/15 to-[#06070b] border border-cyan-500/35 rounded-2xl p-5 text-center">
+              <div class="inline-block px-3 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-mono font-bold tracking-widest mb-2">2ND PRIZE · 二獎</div>
+              <div class="text-3xl sm:text-4xl font-black font-mono text-cyan-300 tracking-tight">NT$ 7,000</div>
+              <p class="text-xs text-gray-400 mt-1.5">現金紅包 1 名</p>
+            </div>
+            <!-- 三獎 -->
+            <div class="bg-gradient-to-b from-indigo-500/15 to-[#06070b] border border-indigo-500/35 rounded-2xl p-5 text-center">
+              <div class="inline-block px-3 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] font-mono font-bold tracking-widest mb-2">3RD PRIZE · 三獎</div>
+              <div class="text-3xl sm:text-4xl font-black font-mono text-indigo-300 tracking-tight">NT$ 3,000</div>
+              <p class="text-xs text-gray-400 mt-1.5">現金紅包 1 名</p>
+            </div>
+          </div>
+
+          <!-- 強制防呆條款（兼顧 Z 車本車到場與非 Z 車家庭組公平機制，不另外安排車位） -->
+          <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4 flex items-start space-x-3">
+            <svg class="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+            <div class="text-xs sm:text-sm text-red-200 leading-relaxed space-y-1.5">
+              <div>
+                <strong class="text-red-300">抽獎與領獎公平規範（一 Z 車牌一票・本人到場即享資格）：</strong>
+              </div>
+              <ul class="list-disc pl-4 space-y-1 text-xs text-red-100/90">
+                <li><strong class="text-white">駕駛 Z3 / Z4 本車到場：</strong>本人駕駛該登記車牌之愛車完成報到，直接取得抽獎與領獎資格。</li>
+                <li><strong class="text-cyan-200">家庭組（開其他非 Z 系列車輛到場）：</strong>不限任何車款，一樣熱情歡迎！請同樣填寫家中 <strong class="text-white">Z3 / Z4 車牌</strong> 登記，活動當天本人到場並出示<strong class="underline decoration-cyan-400/70 underline-offset-2">該 Z 車行照照片（或車主與愛車合照）</strong>核對，即享有同等 1 票抽獎資格。<span class="text-gray-300">（註：非 Z 車輛請自行停放一般停車場，主辦方不另安排車位）</span></li>
+                <li class="text-red-300/90">※ 以上皆須本人實際到場完成報到，現場唱名三次未到視同放棄重抽。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 雙欄主體：左側「車友投票登記表單」＋ 右側「即時戰況、場地推薦牆與贊助榮譽牆」 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- 左欄：車友投票與抽獎登記表單 -->
+      <section id="vote-section" class="lg:col-span-7 scroll-mt-24">
+        <div class="bg-[#0f1117]/95 backdrop-blur-md border border-gray-800/90 rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-gray-800/80 pb-4 mb-6">
+            <div>
+              <div class="text-[10px] font-mono text-cyan-400 tracking-[0.2em] uppercase font-bold">STEP 01 // DRIVER REGISTRATION</div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">車友車牌投票 & 抽獎登記</h2>
+            </div>
+            <span class="text-[10px] font-mono bg-gray-900 border border-gray-800 text-gray-400 px-3 py-1 rounded-full">一車一票防重複</span>
+          </div>
+
+          <form id="vote-form" class="space-y-6" novalidate>
+
+            <!-- 1. 車牌號碼（唯一識別碼） -->
+            <div>
+              <label for="vote-plate" class="flex items-center justify-between text-xs font-bold text-gray-300 tracking-wider mb-2">
+                <span>1. 您的 Z3 / Z4 愛車車牌 <span class="text-cyan-400 font-mono">(唯一抽獎識別碼 *)</span></span>
+                <span class="text-[11px] font-mono text-gray-500">自動去橫線與轉大寫</span>
+              </label>
+              <input
+                type="text"
+                id="vote-plate"
+                name="plate"
+                maxlength="10"
+                placeholder="例：BHS-0759（家庭組也請填家中 Z 車牌）"
+                autocomplete="off"
+                required
+                class="w-full bg-[#06070b] border border-gray-700/80 rounded-xl px-4 py-4 text-white placeholder-gray-600 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition uppercase font-mono tracking-[0.18em] text-base sm:text-xl text-center shadow-inner"
+              >
+              <p id="plate-preview-hint" class="text-[11px] text-gray-500 mt-1.5 flex items-center justify-between gap-2">
+                <span>以 Z 車牌鎖定「一車一票」防重複灌票；重送可覆蓋修改原選項。</span>
+                <span id="plate-normalized-tag" class="hidden font-mono text-cyan-400 flex-shrink-0"></span>
+              </p>
+            </div>
+
+            <!-- 2 & 3. LINE 群組暱稱 ＋ 預計出席總人數（含車主） -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-7">
+                <label for="vote-line" class="block text-xs font-bold text-gray-300 tracking-wider mb-2">
+                  2. LINE 群組暱稱 <span class="text-cyan-400">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="vote-line"
+                  name="lineName"
+                  maxlength="24"
+                  placeholder="請輸入群組內使用的暱稱"
+                  required
+                  class="w-full bg-[#06070b] border border-gray-700/80 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition"
+                >
+              </div>
+              <div class="sm:col-span-5">
+                <label class="block text-xs font-bold text-gray-300 tracking-wider mb-2">
+                  3. 預計出席總人數 <span class="text-gray-500 font-normal">(含車主 *)</span>
+                </label>
+                <div class="flex items-center justify-between bg-[#06070b] border border-gray-700/80 rounded-xl p-1.5 h-[48px]">
+                  <button type="button" onclick="adjustGuests(-1)" class="w-9 h-9 rounded-lg bg-gray-900 hover:bg-gray-800 text-gray-300 hover:text-white font-bold text-lg flex items-center justify-center transition cursor-pointer" aria-label="減少人數">−</button>
+                  <div class="flex items-baseline space-x-1 font-mono">
+                    <span id="guests-display" class="text-lg font-extrabold text-cyan-400">1</span>
+                    <span class="text-xs text-gray-400">人</span>
+                  </div>
+                  <button type="button" onclick="adjustGuests(1)" class="w-9 h-9 rounded-lg bg-gray-900 hover:bg-gray-800 text-gray-300 hover:text-white font-bold text-lg flex items-center justify-center transition cursor-pointer" aria-label="增加人數">＋</button>
+                  <input type="hidden" id="vote-guests" name="guests" value="1">
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. BMW Z3 / Z4 世代（單選卡片） -->
+            <div>
+              <label class="block text-xs font-bold text-gray-300 tracking-wider mb-2.5">
+                4. 您的 Z 系列世代車型 <span class="text-cyan-400">*</span>
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="gen-options">
+                <label class="cursor-pointer">
+                  <input type="radio" name="generation" value="Z3" class="peer sr-only" required>
+                  <div class="p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_15px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center">
+                    <div class="font-mono font-extrabold text-base text-amber-300">Z3</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5">初代經典傳奇</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="generation" value="E85" class="peer sr-only">
+                  <div class="p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_15px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center">
+                    <div class="font-mono font-extrabold text-base text-white">E85</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5">經典軟頂敞篷</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="generation" value="E86" class="peer sr-only">
+                  <div class="p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_15px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center">
+                    <div class="font-mono font-extrabold text-base text-white">E86</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5">稀有雙門硬頂</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="generation" value="E89" class="peer sr-only">
+                  <div class="p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_15px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center">
+                    <div class="font-mono font-extrabold text-base text-white">E89</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5">電動硬頂敞篷</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer col-span-2 sm:col-span-1">
+                  <input type="radio" name="generation" value="G29" class="peer sr-only">
+                  <div class="p-3 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/40 peer-checked:shadow-[0_0_15px_rgba(6,182,212,0.2)] hover:border-gray-600 transition text-center">
+                    <div class="font-mono font-extrabold text-base text-white">G29</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5">新世代軟頂敞篷</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- 5. 活動當天到場方式（統計 Z 車陣數與家庭組人數，不安排非 Z 車位） -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-2.5">
+                <label class="text-xs font-bold text-gray-300 tracking-wider">
+                  5. 活動當天預計到場方式 <span class="text-cyan-400 font-mono">(統計 Z 車陣數量 *)</span>
+                </label>
+                <span class="text-[11px] text-gray-500">兩者皆享有同等級 2 萬抽獎資格</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="driveMode" value="z_car" class="peer sr-only" checked onchange="toggleFamilyCarNote('z_car')">
+                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/35 hover:border-gray-600 transition h-full">
+                    <div class="flex items-center space-x-2">
+                      <span class="text-base">🏎️</span>
+                      <span class="text-sm font-extrabold text-white">開 Z3 / Z4 本車到場</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400 mt-1.5 leading-relaxed">排入 Z 系列主車陣大合照，報到直接核對車牌抽獎。</p>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="driveMode" value="family_car" class="peer sr-only" onchange="toggleFamilyCarNote('family_car')">
+                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-purple-400 peer-checked:bg-purple-950/35 hover:border-gray-600 transition h-full">
+                    <div class="flex items-center space-x-2">
+                      <span class="text-base">👨‍👩‍👧‍👦</span>
+                      <span class="text-sm font-extrabold text-purple-200">家庭組・開其他非 Z 車到場</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400 mt-1.5 leading-relaxed">攜家帶眷不限任何車款皆歡迎！不另安排車位，報到出示 Z 車行照照片一樣抽 2 萬。</p>
+                  </div>
+                </label>
+              </div>
+
+              <!-- 選擇家庭組時的溫馨提示條 -->
+              <div id="family-car-extra-wrap" class="collapsible-content max-h-0 opacity-0">
+                <div class="mt-3 p-3.5 rounded-xl bg-purple-950/25 border border-purple-500/30 text-[11px] sm:text-xs text-purple-200 leading-relaxed">
+                  💡 <strong>家庭組報到小提醒：</strong>非 Z 系列車輛請於現場自行停放一般停車場（不排入 Z 車陣、主辦方不另留車位）。完成停車後，本人至報到台出示手機內的 <strong>Z3 / Z4 行照照片（或與愛車合照）</strong>核對車牌，即可領取同等抽獎資格！
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. 2027 舉辦月份（可複選） -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-2.5">
+                <label class="text-xs font-bold text-gray-300 tracking-wider">
+                  6. 2027 年可配合月份 <span class="text-cyan-400 font-mono">(可複選 *)</span>
+                </label>
+                <span class="text-[11px] text-indigo-300">均優先安排正常週末，避開春節與連假</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="month-options">
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="months" value="2027-01" class="peer sr-only">
+                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/35 hover:border-gray-600 transition flex sm:flex-col items-center justify-between sm:justify-center text-left sm:text-center gap-2">
+                    <div>
+                      <div class="font-mono font-extrabold text-lg text-white">2027 / 1 月</div>
+                      <div class="text-[11px] text-gray-400 mt-0.5">冬日涼爽開篷首選</div>
+                    </div>
+                    <div class="w-5 h-5 rounded-md border border-gray-600 flex items-center justify-center check-indicator">
+                      <svg class="w-3.5 h-3.5 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="months" value="2027-02" class="peer sr-only">
+                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/35 hover:border-gray-600 transition flex sm:flex-col items-center justify-between sm:justify-center text-left sm:text-center gap-2">
+                    <div>
+                      <div class="font-mono font-extrabold text-lg text-white">2027 / 2 月</div>
+                      <div class="text-[11px] text-amber-300/90 mt-0.5">避開春節與 228 連假</div>
+                    </div>
+                    <div class="w-5 h-5 rounded-md border border-gray-600 flex items-center justify-center check-indicator">
+                      <svg class="w-3.5 h-3.5 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="months" value="2027-03" class="peer sr-only">
+                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-cyan-400 peer-checked:bg-cyan-950/35 hover:border-gray-600 transition flex sm:flex-col items-center justify-between sm:justify-center text-left sm:text-center gap-2">
+                    <div>
+                      <div class="font-mono font-extrabold text-lg text-white">2027 / 3 月</div>
+                      <div class="text-[11px] text-gray-400 mt-0.5">初春晴朗跑山氣溫</div>
+                    </div>
+                    <div class="w-5 h-5 rounded-md border border-gray-600 flex items-center justify-center check-indicator">
+                      <svg class="w-3.5 h-3.5 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- 7. 期望舉辦地點（北／中／南 單選） -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <label class="text-xs font-bold text-gray-300 tracking-wider">
+                  7. 期望舉辦地點 <span class="text-indigo-400 font-mono">(單選 *)</span>
+                </label>
+                <span class="text-[11px] text-gray-500">選出最符合您移動意願的區域</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="region-options">
+                <label class="cursor-pointer">
+                  <input type="radio" name="region" value="北部" class="peer sr-only" required>
+                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-indigo-400 peer-checked:bg-indigo-950/45 peer-checked:shadow-[0_0_16px_rgba(99,102,241,0.25)] hover:border-gray-600 transition text-center">
+                    <div class="text-base font-extrabold text-white">北部地區</div>
+                    <div class="text-[11px] text-gray-400 mt-1">雙北 / 桃園 / 新竹</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="region" value="中部" class="peer sr-only">
+                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-indigo-400 peer-checked:bg-indigo-950/45 peer-checked:shadow-[0_0_16px_rgba(99,102,241,0.25)] hover:border-gray-600 transition text-center">
+                    <div class="text-base font-extrabold text-white">中部地區</div>
+                    <div class="text-[11px] text-gray-400 mt-1">苗栗 / 台中 / 彰化南投</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="region" value="南部" class="peer sr-only">
+                  <div class="p-4 rounded-xl bg-[#06070b] border border-gray-800 peer-checked:border-indigo-400 peer-checked:bg-indigo-950/45 peer-checked:shadow-[0_0_16px_rgba(99,102,241,0.25)] hover:border-gray-600 transition text-center">
+                    <div class="text-base font-extrabold text-white">南部地區</div>
+                    <div class="text-[11px] text-gray-400 mt-1">雲林 / 嘉義 / 台南高雄</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- 8. 徵求車主推薦北／中／南車聚場地（選填） -->
+            <div class="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/[0.06] via-[#06070b] to-[#06070b] p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="vote-venue-name" class="text-xs font-bold text-emerald-300 tracking-wider flex items-center space-x-1.5">
+                  <span>📍 8. 推薦北／中／南車聚場地口袋名單</span>
+                  <span class="text-[10px] font-mono bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full text-emerald-200">選填徵求中</span>
+                </label>
+                <span class="text-[11px] text-gray-400">填寫後將同步登上右側場地口袋名單</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div class="sm:col-span-4">
+                  <select id="vote-venue-region" class="w-full bg-[#06070b] border border-gray-700/80 rounded-xl px-3 py-3 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-emerald-400 transition">
+                    <option value="">依上述投票區域</option>
+                    <option value="北部">推薦北部場地</option>
+                    <option value="中部">推薦中部場地</option>
+                    <option value="南部">推薦南部場地</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-8">
+                  <input
+                    type="text"
+                    id="vote-venue-name"
+                    maxlength="40"
+                    placeholder="例：台中綠朵休閒農場、雲林土庫驛可可莊園..."
+                    class="w-full bg-[#06070b] border border-gray-700/80 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white placeholder-gray-600 focus:outline-none focus:border-emerald-400 transition"
+                  >
+                </div>
+              </div>
+              <input
+                type="text"
+                id="vote-venue-note"
+                maxlength="80"
+                placeholder="推薦原因（選填）：如停車場平緩不刮底盤、可容納 60 台以上、有包廂方便抽獎..."
+                class="w-full bg-[#06070b] border border-gray-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-emerald-400 transition"
+              >
+            </div>
+
+            <!-- 9. 入口 B：車友兼贊助商 摺疊加碼開關 -->
+            <div class="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/[0.08] via-[#06070b] to-[#06070b] p-4 sm:p-5">
+              <label for="inline-sponsor-toggle" class="flex items-center justify-between cursor-pointer gap-3 select-none">
+                <div class="flex items-start space-x-3">
+                  <span class="text-xl leading-none mt-0.5">🎁</span>
+                  <div>
+                    <div class="text-sm font-bold text-amber-300">我是車友，同時也想贊助這場車聚（選填）</div>
+                    <p class="text-xs text-gray-400 mt-0.5">開啟後可直接綁定車牌登記贊助意向，活動當天特別唱名致謝！</p>
+                  </div>
+                </div>
+                <div class="relative flex-shrink-0">
+                  <input type="checkbox" id="inline-sponsor-toggle" class="sr-only peer" onchange="toggleInlineSponsor(this.checked)">
+                  <div class="w-12 h-6 bg-gray-800 border border-gray-700 rounded-full peer peer-checked:bg-amber-500 peer-checked:border-amber-400 transition-colors"></div>
+                  <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-6 shadow"></div>
+                </div>
+              </label>
+
+              <!-- 摺疊展開區 -->
+              <div id="inline-sponsor-fields" class="collapsible-content max-h-0 opacity-0">
+                <div class="pt-5 mt-4 border-t border-amber-500/20 space-y-4">
+                  <!-- 零壓力安心提示 -->
+                  <div class="bg-cyan-950/40 border border-cyan-500/30 rounded-xl p-3.5 text-xs text-cyan-200 leading-relaxed">
+                    <strong class="text-cyan-300">💡 提前意願統計・現在無需付款：</strong>
+                    本表單僅供主辦方籌備獎項與物資參考，線上不收任何費用；活動當天現場您仍可自由決定贊助、取消或臨時加碼，請完全無壓力登記！
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div>
+                      <label for="inline-sp-company" class="block text-[11px] font-bold text-gray-300 mb-1.5">公司 / 品牌 / 個人署名 *</label>
+                      <input type="text" id="inline-sp-company" placeholder="例：XX 改裝工坊" class="w-full bg-[#06070b] border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                      <label for="inline-sp-name" class="block text-[11px] font-bold text-gray-300 mb-1.5">聯絡人姓名 *</label>
+                      <input type="text" id="inline-sp-name" placeholder="例：王先生" class="w-full bg-[#06070b] border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                      <label for="inline-sp-phone" class="block text-[11px] font-bold text-gray-300 mb-1.5">聯絡手機（嚴格保密）*</label>
+                      <input type="tel" id="inline-sp-phone" placeholder="09XX-XXX-XXX" class="w-full bg-[#06070b] border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono placeholder-gray-600 focus:outline-none focus:border-amber-400">
+                    </div>
+                  </div>
+
+                  <!-- 贊助現金金額選項 -->
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-300 mb-2">預計現金贊助金額（可勾選）*</label>
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" id="inline-sponsor-amounts">
+                      <label class="cursor-pointer">
+                        <input type="radio" name="inlineSponsorAmount" value="1000" class="peer sr-only">
+                        <div class="py-2.5 px-2 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-200 text-center font-mono font-bold text-xs sm:text-sm text-gray-300 hover:border-gray-500 transition">$1,000</div>
+                      </label>
+                      <label class="cursor-pointer">
+                        <input type="radio" name="inlineSponsorAmount" value="3000" class="peer sr-only">
+                        <div class="py-2.5 px-2 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-200 text-center font-mono font-bold text-xs sm:text-sm text-gray-300 hover:border-gray-500 transition">$3,000</div>
+                      </label>
+                      <label class="cursor-pointer">
+                        <input type="radio" name="inlineSponsorAmount" value="5000" class="peer sr-only">
+                        <div class="py-2.5 px-2 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-200 text-center font-mono font-bold text-xs sm:text-sm text-gray-300 hover:border-gray-500 transition">$5,000</div>
+                      </label>
+                      <label class="cursor-pointer">
+                        <input type="radio" name="inlineSponsorAmount" value="10000" class="peer sr-only">
+                        <div class="py-2.5 px-2 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-200 text-center font-mono font-bold text-xs sm:text-sm text-gray-300 hover:border-gray-500 transition">$10,000</div>
+                      </label>
+                      <label class="cursor-pointer col-span-2 sm:col-span-1">
+                        <input type="radio" name="inlineSponsorAmount" value="20000" class="peer sr-only">
+                        <div class="py-2.5 px-2 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-200 text-center font-mono font-bold text-xs sm:text-sm text-gray-300 hover:border-gray-500 transition">$20,000</div>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 錯誤提示區 -->
+            <div id="vote-form-error" class="hidden bg-red-500/10 border border-red-500/40 text-red-300 text-xs sm:text-sm rounded-xl p-3.5 flex items-center space-x-2.5">
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <span id="vote-form-error-text">請完整填寫必要欄位</span>
+            </div>
+
+            <!-- 送出按鈕 -->
+            <button type="submit" id="vote-submit-btn" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-extrabold text-sm sm:text-base tracking-widest shadow-xl shadow-cyan-500/20 transition flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+              <span id="vote-btn-text">確認送出投票並登記 2 萬抽獎</span>
+              <svg id="vote-btn-spinner" class="w-5 h-5 animate-spin hidden text-white" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+            </button>
+
+            <!-- 隱私保護聲明 -->
+            <p class="text-[11px] text-gray-500 text-center leading-relaxed pt-1">
+              🔒 隱私聲明：您的車牌號碼與聯絡資訊僅供主辦方車聚報到核對、2 萬元現金抽獎資格認證，以及活動後 <span class="text-gray-400 font-mono">THECARFOLIO</span> 專屬追焦照建檔使用，絕不對外公開或作他用。
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- 右欄：即時戰況儀表板 ＋ 北中南場地推薦牆 ＋ 贊助商夥伴牆 -->
+      <aside id="live-dashboard" class="lg:col-span-5 space-y-6 scroll-mt-24">
+
+        <!-- 1. 即時戰況卡片 -->
+        <div class="bg-[#0f1117]/95 backdrop-blur-md border border-gray-800/90 rounded-3xl p-5 sm:p-7 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-gray-800/80 pb-4 mb-5">
+            <div>
+              <div class="text-[10px] font-mono text-cyan-400 tracking-[0.2em] uppercase font-bold flex items-center space-x-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>REAL-TIME TELEMETRY</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">即時投票戰況統計</h2>
+            </div>
+            <button type="button" onclick="refreshLiveStats(true)" class="p-2 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-400 hover:text-cyan-400 transition cursor-pointer" title="重新整理戰況">
+              <svg id="refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- 核心 KPI：總登記車輛 & 預計總出席人數 -->
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <div class="bg-[#06070b] border border-gray-800/90 rounded-2xl p-4">
+              <div class="text-[10px] font-mono text-gray-400 uppercase tracking-widest">已登記 Z 車主總數</div>
+              <div class="flex items-baseline space-x-1.5 mt-1">
+                <span id="stat-total-cars" class="text-3xl font-black font-mono text-cyan-400">0</span>
+                <span class="text-xs text-gray-500">台</span>
+              </div>
+              <div id="stat-car-breakdown" class="text-[10px] font-mono text-gray-400 mt-1.5 flex items-center space-x-1.5">
+                <span class="text-cyan-300">Z本車 0</span>
+                <span class="text-gray-600">|</span>
+                <span class="text-purple-300">家庭組 0</span>
+              </div>
+            </div>
+            <div class="bg-[#06070b] border border-gray-800/90 rounded-2xl p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-[10px] font-mono text-gray-400 uppercase tracking-widest">預計總出席人數</div>
+                <div class="flex items-baseline space-x-1.5 mt-1">
+                  <span id="stat-total-guests" class="text-3xl font-black font-mono text-indigo-400">0</span>
+                  <span class="text-xs text-gray-500">人</span>
+                </div>
+              </div>
+              <div class="text-[10px] font-mono text-gray-500 mt-1.5">含車主與同行親友</div>
+            </div>
+          </div>
+
+          <!-- 各世代 Z3 / Z4 比例標籤 -->
+          <div class="mb-6">
+            <div class="text-[11px] font-bold text-gray-400 mb-2 flex items-center justify-between">
+              <span>各世代集結車數（含家庭組車主）</span>
+              <span class="font-mono text-[10px] text-gray-500">Z-SERIES</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5 font-mono text-center">
+              <div class="bg-[#06070b] border border-amber-500/25 rounded-xl py-2">
+                <div class="text-[10px] text-amber-300">Z3</div>
+                <div id="stat-gen-Z3" class="text-sm font-bold text-amber-200 mt-0.5">0</div>
+              </div>
+              <div class="bg-[#06070b] border border-gray-800 rounded-xl py-2">
+                <div class="text-[10px] text-gray-500">E85</div>
+                <div id="stat-gen-E85" class="text-sm font-bold text-white mt-0.5">0</div>
+              </div>
+              <div class="bg-[#06070b] border border-gray-800 rounded-xl py-2">
+                <div class="text-[10px] text-gray-500">E86</div>
+                <div id="stat-gen-E86" class="text-sm font-bold text-white mt-0.5">0</div>
+              </div>
+              <div class="bg-[#06070b] border border-gray-800 rounded-xl py-2">
+                <div class="text-[10px] text-gray-500">E89</div>
+                <div id="stat-gen-E89" class="text-sm font-bold text-white mt-0.5">0</div>
+              </div>
+              <div class="bg-[#06070b] border border-gray-800 rounded-xl py-2">
+                <div class="text-[10px] text-gray-500">G29</div>
+                <div id="stat-gen-G29" class="text-sm font-bold text-cyan-300 mt-0.5">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2027 年 1～3 月得票數與百分比 -->
+          <div class="mb-6">
+            <div class="flex items-center justify-between text-xs font-bold text-gray-200 mb-3">
+              <span>📅 2027 月份意願（複選可配合率）</span>
+            </div>
+            <div id="month-bars-container" class="space-y-3.5">
+              <!-- 由 JS 動態渲染 -->
+            </div>
+          </div>
+
+          <!-- 北中南地點得票數與百分比 -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-gray-200 mb-3">
+              <span>📍 北中南地點票選（單選佔比）</span>
+            </div>
+            <div id="region-bars-container" class="space-y-3.5">
+              <!-- 由 JS 動態渲染 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 新增欄目：車主推薦北／中／南車聚場地口袋名單 -->
+        <div id="venue-wall-card" class="bg-[#0f1117]/95 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between border-b border-gray-800/80 pb-4 mb-4">
+              <div>
+                <div class="text-[10px] font-mono text-emerald-400 tracking-[0.2em] uppercase font-bold">COMMUNITY VENUE PICKS</div>
+                <h3 class="text-lg font-extrabold text-white mt-0.5">車主推薦北中南聚會場地</h3>
+              </div>
+              <span id="venue-count-badge" class="text-[11px] font-mono text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-lg font-bold">0 筆</span>
+            </div>
+
+            <!-- 北／中／南快速篩選分頁 -->
+            <div class="grid grid-cols-4 gap-1.5 mb-4 font-mono text-xs" id="venue-filter-tabs">
+              <button type="button" onclick="setVenueFilter('全部')" data-filter="全部" class="venue-tab py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold transition cursor-pointer">全部</button>
+              <button type="button" onclick="setVenueFilter('北部')" data-filter="北部" class="venue-tab py-2 rounded-xl bg-[#06070b] border border-gray-800 text-gray-400 hover:text-white transition cursor-pointer">北部</button>
+              <button type="button" onclick="setVenueFilter('中部')" data-filter="中部" class="venue-tab py-2 rounded-xl bg-[#06070b] border border-gray-800 text-gray-400 hover:text-white transition cursor-pointer">中部</button>
+              <button type="button" onclick="setVenueFilter('南部')" data-filter="南部" class="venue-tab py-2 rounded-xl bg-[#06070b] border border-gray-800 text-gray-400 hover:text-white transition cursor-pointer">南部</button>
+            </div>
+
+            <!-- 推薦場地清單 -->
+            <div id="venue-wall-list" class="space-y-2.5 max-h-[260px] overflow-y-auto no-scrollbar mb-5">
+              <!-- 由 JS 動態渲染 -->
+            </div>
+
+            <button type="button" onclick="openVenueModal()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-bold text-xs tracking-widest transition flex items-center justify-center space-x-2 cursor-pointer">
+              <span>📍 提交我推薦的北中南場地（免投票）</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. 贊助商夥伴榮譽牆（不公開手機號碼） -->
+        <div class="bg-[#0f1117]/95 backdrop-blur-md border border-amber-500/30 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between border-b border-gray-800/80 pb-4 mb-4">
+              <div>
+                <div class="text-[10px] font-mono text-amber-400 tracking-[0.2em] uppercase font-bold">OFFICIAL PARTNERS</div>
+                <h3 class="text-lg font-extrabold text-white mt-0.5">贊助夥伴意向榮譽牆</h3>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] text-gray-500 font-mono">累計意向金額</div>
+                <div id="sponsor-total-amount" class="text-base font-black font-mono text-amber-300">NT$ 0</div>
+              </div>
+            </div>
+
+            <div id="sponsor-wall-list" class="space-y-2.5 max-h-[240px] overflow-y-auto no-scrollbar mb-5">
+              <!-- 由 JS 動態渲染已登記贊助夥伴 -->
+            </div>
+
+            <button type="button" onclick="openSponsorModal()" class="w-full py-3.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 font-bold text-xs tracking-widest transition flex items-center justify-center space-x-2 cursor-pointer">
+              <span>🤝 成為活動贊助夥伴（免投票・無需先付款）</span>
+            </button>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-gray-800/60 bg-[#06070b] py-10 text-center relative z-10 mt-12">
+    <div class="max-w-6xl mx-auto px-4 space-y-2">
+      <div class="text-xs font-mono text-gray-400 tracking-widest">
+        POWERED BY <a href="/" class="text-cyan-400 hover:text-cyan-300 font-bold">THECARFOLIO 車閣</a>
+      </div>
+      <p class="text-[10px] text-gray-600 font-mono tracking-widest uppercase">
+        © 2026-2027 TAIWAN BMW Z4 & Z3 OWNERS CLUB × THECARFOLIO. ALL RIGHTS RESERVED.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 彈窗 1：獨立推薦北／中／南車聚場地 Modal（免投票，隨時可提報） -->
+  <!-- ===================================================================== -->
+  <div id="venue-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#0f1117] border border-emerald-500/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative my-auto">
+      <button type="button" onclick="closeVenueModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-gray-800 transition cursor-pointer" aria-label="關閉視窗">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <div class="flex items-center space-x-3 mb-4">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-xl">📍</div>
+        <div>
+          <div class="text-[10px] font-mono text-emerald-400 tracking-[0.2em] uppercase font-bold">VENUE SUGGESTION</div>
+          <h3 class="text-xl font-extrabold text-white">推薦北／中／南車聚場地</h3>
+        </div>
+      </div>
+
+      <p class="text-xs text-gray-300 bg-emerald-950/35 border border-emerald-500/25 rounded-2xl p-3.5 mb-5 leading-relaxed">
+        歡迎分享您去過適合 <strong class="text-white">40～70 台 Z4 / Z3 集結</strong> 的莊園、景觀餐廳或大腹地停車場！若能備註「底盤友善度、是否可包區抽獎」將大幅幫助主辦方評估。
+      </p>
+
+      <form id="pure-venue-form" class="space-y-4" novalidate>
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-2">場地所在區域 <span class="text-emerald-400">*</span></label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="pureVenueRegion" value="北部" class="peer sr-only" required>
+              <div class="py-3 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/20 peer-checked:text-emerald-200 text-center font-bold text-sm text-gray-300 hover:border-gray-500 transition">北部地區</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="pureVenueRegion" value="中部" class="peer sr-only">
+              <div class="py-3 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/20 peer-checked:text-emerald-200 text-center font-bold text-sm text-gray-300 hover:border-gray-500 transition">中部地區</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="pureVenueRegion" value="南部" class="peer sr-only">
+              <div class="py-3 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/20 peer-checked:text-emerald-200 text-center font-bold text-sm text-gray-300 hover:border-gray-500 transition">南部地區</div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="pv-name" class="block text-xs font-bold text-gray-300 mb-1.5">場地 / 莊園 / 餐廳名稱 <span class="text-emerald-400">*</span></label>
+          <input type="text" id="pv-name" required maxlength="40" placeholder="例：台中綠朵休閒農場、雲林土庫驛可可莊園" class="w-full bg-[#06070b] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-emerald-400 transition">
+        </div>
+
+        <div>
+          <label for="pv-note" class="block text-xs font-bold text-gray-300 mb-1.5">場地亮點與備註 <span class="text-gray-500 font-normal">(選填)</span></label>
+          <textarea id="pv-note" rows="3" maxlength="120" placeholder="例：下交流道 5 分鐘、平地停車場不刮前下巴、有獨立包廂與麥克風適合現場抽獎..." class="w-full bg-[#06070b] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-emerald-400 transition resize-none"></textarea>
+        </div>
+
+        <div>
+          <label for="pv-author" class="block text-xs font-bold text-gray-300 mb-1.5">推薦人 LINE 暱稱 <span class="text-gray-500 font-normal">(選填)</span></label>
+          <input type="text" id="pv-author" maxlength="24" placeholder="未填將顯示為「熱心 Z 車友」" class="w-full bg-[#06070b] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-emerald-400 transition">
+        </div>
+
+        <div id="venue-form-error" class="hidden bg-red-500/10 border border-red-500/40 text-red-300 text-xs rounded-xl p-3"></div>
+
+        <button type="submit" id="pure-venue-submit-btn" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-black font-extrabold text-sm tracking-widest shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+          送出場地推薦
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 彈窗 2：入口 A — 純贊助商意向登記 Modal（不參與投票） -->
+  <!-- ===================================================================== -->
+  <div id="sponsor-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#0f1117] border border-amber-500/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative my-auto">
+      <button type="button" onclick="closeSponsorModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-gray-800 transition cursor-pointer" aria-label="關閉視窗">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <div class="flex items-center space-x-3 mb-4">
+        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-xl">🤝</div>
+        <div>
+          <div class="text-[10px] font-mono text-amber-400 tracking-[0.2em] uppercase font-bold">SPONSOR REGISTRATION</div>
+          <h3 class="text-xl font-extrabold text-white">活動贊助意向登記（免投票）</h3>
+        </div>
+      </div>
+
+      <!-- 零壓力安心提示框 -->
+      <div class="bg-cyan-950/45 border border-cyan-500/35 rounded-2xl p-4 mb-5 text-xs text-cyan-100 leading-relaxed">
+        <div class="font-bold text-cyan-300 mb-1">💡 提前意願統計・現在完全無需付款</div>
+        本表單僅供主辦方統計籌備資金與曝光名錄，線上不收任何費用。活動當天現場您仍可自由決定是否贊助、取消或臨時加碼，請放心填寫！
+      </div>
+
+      <form id="pure-sponsor-form" class="space-y-4" novalidate>
+        <div>
+          <label for="sp-company" class="block text-xs font-bold text-gray-300 mb-1.5">公司名稱 / 品牌 / 個人署名 <span class="text-amber-400">*</span></label>
+          <input type="text" id="sp-company" required maxlength="40" placeholder="例：極速汽車美容 / 陳董" class="w-full bg-[#06070b] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-amber-400 transition">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="sp-name" class="block text-xs font-bold text-gray-300 mb-1.5">聯絡人姓名 <span class="text-amber-400">*</span></label>
+            <input type="text" id="sp-name" required maxlength="20" placeholder="請輸入您的稱呼" class="w-full bg-[#06070b] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-amber-400 transition">
+          </div>
+          <div>
+            <label for="sp-phone" class="block text-xs font-bold text-gray-300 mb-1.5">聯絡手機（不對外公開）<span class="text-amber-400">*</span></label>
+            <input type="tel" id="sp-phone" required maxlength="15" placeholder="09XX-XXX-XXX" class="w-full bg-[#06070b] border border-gray-700 rounded-xl px-4 py-3 text-sm font-mono text-white placeholder-gray-600 focus:outline-none focus:border-amber-400 transition">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-2">預計現金贊助金額 <span class="text-amber-400">*</span></label>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="pureSponsorAmount" value="1000" class="peer sr-only" required>
+              <div class="py-3 px-2 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-200 text-center font-mono font-bold text-xs sm:text-sm text-gray-300 hover:border-gray-500 transition">$1,000</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="pureSponsorAmount" value="3000" class="peer sr-only">
+              <div class="py-3 px-2 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-200 text-center font-mono font-bold text-xs sm:text-sm text-gray-300 hover:border-gray-500 transition">$3,000</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="pureSponsorAmount" value="5000" class="peer sr-only">
+              <div class="py-3 px-2 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-200 text-center font-mono font-bold text-xs sm:text-sm text-gray-300 hover:border-gray-500 transition">$5,000</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="pureSponsorAmount" value="10000" class="peer sr-only">
+              <div class="py-3 px-2 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-200 text-center font-mono font-bold text-xs sm:text-sm text-gray-300 hover:border-gray-500 transition">$10,000</div>
+            </label>
+            <label class="cursor-pointer col-span-2 sm:col-span-1">
+              <input type="radio" name="pureSponsorAmount" value="20000" class="peer sr-only">
+              <div class="py-3 px-2 rounded-xl bg-[#06070b] border border-gray-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-200 text-center font-mono font-bold text-xs sm:text-sm text-gray-300 hover:border-gray-500 transition">$20,000</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 貼心提醒：如果也是 Z3/Z4 車友可切換到投票表單 -->
+        <div class="text-[11px] text-gray-400 bg-gray-900/70 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span>本身也是 Z3 / Z4 車主且想投票抽 2 萬？</span>
+          <button type="button" onclick="switchToDriverSponsor()" class="text-cyan-400 hover:text-cyan-300 font-bold underline cursor-pointer flex-shrink-0">改從車友表單登記 →</button>
+        </div>
+
+        <div id="sponsor-form-error" class="hidden bg-red-500/10 border border-red-500/40 text-red-300 text-xs rounded-xl p-3"></div>
+
+        <button type="submit" id="pure-sponsor-submit-btn" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-extrabold text-sm tracking-widest shadow-lg shadow-amber-500/20 transition cursor-pointer">
+          送出贊助意向（無需先付款）
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 彈窗 3：重複車牌確認更新 Modal（防灌票且允許修改原選項） -->
+  <!-- ===================================================================== -->
+  <div id="duplicate-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-[#0f1117] border border-cyan-500/40 rounded-3xl p-6 max-w-md w-full shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-400 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-white mb-2">此車牌已完成投票登記</h3>
+      <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
+        系統偵測到車牌 <span id="dup-plate-text" class="font-mono font-bold text-cyan-400"></span> 已經在名單中。為維持公平抽獎（一車牌一票），本次送出將<strong class="text-white">覆蓋更新您原本的投票選項</strong>，不會重複計算票數。
+      </p>
+      <div id="dup-old-summary" class="bg-[#06070b] border border-gray-800 rounded-xl p-3 text-left text-xs text-gray-400 font-mono mb-5 space-y-1"></div>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="closeDuplicateModal()" class="py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-bold transition cursor-pointer">取消返回</button>
+        <button type="button" onclick="confirmOverwriteVote()" class="py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-extrabold transition cursor-pointer">確認覆蓋更新</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 彈窗 4：登記成功電子憑證 Modal -->
+  <!-- ===================================================================== -->
+  <div id="success-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-[#0f1117] border border-cyan-400/50 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-[0_0_50px_rgba(6,182,212,0.2)] text-center relative overflow-hidden">
+      <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-indigo-500 to-purple-500"></div>
+      <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+      </div>
+      <div class="text-[10px] font-mono text-cyan-400 tracking-[0.25em] uppercase mb-1">DIGITAL RAFFLE PASS</div>
+      <h3 id="success-modal-title" class="text-xl font-extrabold text-white mb-2">投票與抽獎登記成功！</h3>
+      <p id="success-modal-subtitle" class="text-xs text-gray-400 mb-5">請務必於車聚當天完成現場報到以啟用抽獎資格。</p>
+
+      <!-- 電子憑證內容框 -->
+      <div id="success-ticket-box" class="bg-[#06070b] border border-gray-800 rounded-2xl p-4 text-left font-mono text-xs space-y-2 mb-6">
+        <!-- 由 JS 填入摘要 -->
+      </div>
+
+      <div class="space-y-2.5">
+        <button type="button" onclick="copyShareUrl()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs tracking-widest transition cursor-pointer">
+          📋 複製活動網址分享到 Z4 / Z3 群組
+        </button>
+        <button type="button" onclick="closeSuccessModal()" class="w-full py-3 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-bold text-xs tracking-wider transition cursor-pointer">
+          查看即時投票戰況
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 訊息容器 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 2027 全台 BMW Z4 & Z3 年度大會師前端邏輯
+     * -------------------------------------------------------------------------
+     * 後端 API 介面規格（方案 B：Vercel Serverless + Airtable）：
+     *   GET  /api/z4-meet -> 回傳 { votes: [...], sponsors: [...], venues: [...] }
+     *   POST /api/z4-meet -> 傳送 { type: 'vote' | 'sponsor' | 'venue', ...payload }
+     *
+     * 優雅降級機制：
+     *   在尚未部署 api/z4-meet.js 或本地預覽測試時，會自動切換至記憶體預覽模式
+     *   (PREVIEW MODE)，讓您可直接實測防灌票、即時長條圖、場地推薦牆與雙軌贊助流程。
+     * =========================================================================
+     */
+
+    const API_ENDPOINT = '/api/z4-meet';
+    const DEADLINE_ISO = '2026-12-31T23:59:59+08:00';
+
+    let isLiveBackend = false;
+    let pendingOverwritePayload = null;
+    let currentVenueFilter = '全部';
+
+    // 系統狀態（正式上線預設全留白歸零，啟動後自動從 Airtable 後端載入真實數據）
+    let appState = {
+      votes: [],
+      venues: [],
+      sponsors: []
+    };
+
+    // =========================================================================
+    // 1. 初始化與事件綁定
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      startCountdown();
+      bindPlateLiveFormatter();
+      bindCheckboxVisualSync();
+      refreshLiveStats(false);
+
+      document.getElementById('vote-form').addEventListener('submit', handleVoteSubmit);
+      document.getElementById('pure-sponsor-form').addEventListener('submit', handlePureSponsorSubmit);
+      document.getElementById('pure-venue-form').addEventListener('submit', handlePureVenueSubmit);
+    });
+
+    // =========================================================================
+    // 2. 倒數計時器（鎖定 2026/12/31 23:59:59 台灣時間）
+    // =========================================================================
+    function startCountdown() {
+      const targetTime = new Date(DEADLINE_ISO).getTime();
+
+      function tick() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (diff <= 0) {
+          document.getElementById('countdown-grid').classList.add('hidden');
+          document.getElementById('countdown-ended').classList.remove('hidden');
+          const submitBtn = document.getElementById('vote-submit-btn');
+          submitBtn.disabled = true;
+          document.getElementById('vote-btn-text').textContent = '投票與抽獎登記已截止';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // =========================================================================
+    // 3. 表單互動輔助（車牌標準化、人數增減、複選勾選樣式、摺疊開關）
+    // =========================================================================
+    function normalizePlate(raw) {
+      return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+
+    /**
+     * 台灣汽車車牌基本驗證：
+     * - 去除空白與橫線後須為 4～7 碼英數字
+     * - 必須同時包含至少 1 個英文字母與 1 個數字
+     */
+    function isValidTaiwanPlate(normalized) {
+      if (normalized.length < 4 || normalized.length > 7) return false;
+      return /[A-Z]/.test(normalized) && /[0-9]/.test(normalized);
+    }
+
+    function normalizePhone(raw) {
+      return String(raw || '').replace(/[^0-9]/g, '');
+    }
+
+    function isValidTaiwanMobile(raw) {
+      return /^09\d{8}$/.test(normalizePhone(raw));
+    }
+
+    function bindPlateLiveFormatter() {
+      const plateInput = document.getElementById('vote-plate');
+      const tag = document.getElementById('plate-normalized-tag');
+
+      plateInput.addEventListener('input', () => {
+        const clean = normalizePlate(plateInput.value);
+        if (clean.length > 0) {
+          tag.textContent = `識別碼：${clean}`;
+          tag.classList.remove('hidden');
+        } else {
+          tag.classList.add('hidden');
+        }
+      });
+    }
+
+    function bindCheckboxVisualSync() {
+      const monthInputs = document.querySelectorAll('input[name="months"]');
+      monthInputs.forEach(input => {
+        const updateBox = () => {
+          const card = input.nextElementSibling;
+          const box = card.querySelector('.check-indicator');
+          const icon = box.querySelector('svg');
+          if (input.checked) {
+            box.classList.add('bg-cyan-500/20', 'border-cyan-400');
+            box.classList.remove('border-gray-600');
+            icon.classList.remove('hidden');
+          } else {
+            box.classList.remove('bg-cyan-500/20', 'border-cyan-400');
+            box.classList.add('border-gray-600');
+            icon.classList.add('hidden');
+          }
+        };
+        input.addEventListener('change', updateBox);
+        updateBox();
+      });
+    }
+
+    function adjustGuests(delta) {
+      const hiddenInput = document.getElementById('vote-guests');
+      const display = document.getElementById('guests-display');
+      let current = parseInt(hiddenInput.value, 10) || 1;
+      current = Math.min(6, Math.max(1, current + delta));
+      hiddenInput.value = current;
+      display.textContent = current;
+    }
+
+    function toggleInlineSponsor(isOpen) {
+      const panel = document.getElementById('inline-sponsor-fields');
+      if (isOpen) {
+        panel.style.maxHeight = '650px';
+        panel.classList.remove('opacity-0');
+        panel.classList.add('opacity-100');
+      } else {
+        panel.style.maxHeight = '0px';
+        panel.classList.add('opacity-0');
+        panel.classList.remove('opacity-100');
+      }
+    }
+
+    function toggleFamilyCarNote(mode) {
+      const wrap = document.getElementById('family-car-extra-wrap');
+      if (!wrap) return;
+      if (mode === 'family_car') {
+        wrap.style.maxHeight = '180px';
+        wrap.classList.remove('opacity-0');
+        wrap.classList.add('opacity-100');
+      } else {
+        wrap.style.maxHeight = '0px';
+        wrap.classList.add('opacity-0');
+        wrap.classList.remove('opacity-100');
+      }
+    }
+
+    // =========================================================================
+    // 4. 讀取後端即時戰況（自動相容 Vercel API 與本地預覽模式）
+    // =========================================================================
+    async function refreshLiveStats(showFeedback = false) {
+      const refreshIcon = document.getElementById('refresh-icon');
+      const statusText = document.getElementById('sync-status-text');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      try {
+        // 首次載入不帶隨機時間戳，充分利用 Vercel Edge 10 秒快取避免打爆 Airtable 限流
+        const url = showFeedback ? `${API_ENDPOINT}?refresh=1` : API_ENDPOINT;
+        const res = await fetch(url, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) throw new Error('API 尚未部署或環境變數未就緒');
+        const data = await res.json();
+
+        if (Array.isArray(data.votes)) appState.votes = data.votes;
+        if (Array.isArray(data.sponsors)) appState.sponsors = data.sponsors;
+        if (Array.isArray(data.venues)) appState.venues = data.venues;
+        isLiveBackend = true;
+        if (statusText) statusText.textContent = 'AIRTABLE LIVE';
+        if (showFeedback) showToast('已同步最新雲端票數！', 'cyan');
+      } catch (err) {
+        isLiveBackend = false;
+        if (statusText) statusText.textContent = 'PREVIEW MODE';
+        if (showFeedback) showToast('目前為離線預覽模式，請確認 Vercel 後端與 Airtable 設定', 'cyan');
+      } finally {
+        renderDashboard();
+        if (refreshIcon) setTimeout(() => refreshIcon.classList.remove('animate-spin'), 400);
+      }
+    }
+
+    // =========================================================================
+    // 5. 渲染即時投票儀表板、場地推薦牆與贊助榮譽牆
+    // =========================================================================
+    function renderDashboard() {
+      const votes = appState.votes || [];
+      const sponsors = appState.sponsors || [];
+      const totalCars = votes.length;
+
+      let totalGuests = 0;
+      let zCarCount = 0;
+      let familyCarCount = 0;
+      const genCounts = { Z3: 0, E85: 0, E86: 0, E89: 0, G29: 0 };
+      const monthCounts = { '2027-01': 0, '2027-02': 0, '2027-03': 0 };
+      const regionCounts = { '北部': 0, '中部': 0, '南部': 0 };
+
+      votes.forEach(v => {
+        totalGuests += Number(v.guests) || 1;
+        if (v.driveMode === 'family_car') {
+          familyCarCount++;
+        } else {
+          zCarCount++;
+        }
+        if (genCounts[v.generation] !== undefined) genCounts[v.generation]++;
+        if (Array.isArray(v.months)) {
+          v.months.forEach(m => {
+            if (monthCounts[m] !== undefined) monthCounts[m]++;
+          });
+        }
+        if (regionCounts[v.region] !== undefined) regionCounts[v.region]++;
+      });
+
+      // 更新頂部 KPI 與世代數字
+      document.getElementById('stat-total-cars').textContent = totalCars;
+      document.getElementById('stat-total-guests').textContent = totalGuests;
+      const breakdownEl = document.getElementById('stat-car-breakdown');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = `
+          <span class="text-cyan-300">Z本車 ${zCarCount}</span>
+          <span class="text-gray-600">|</span>
+          <span class="text-purple-300">家庭組 ${familyCarCount}</span>
+        `;
+      }
+      Object.keys(genCounts).forEach(gen => {
+        const el = document.getElementById(`stat-gen-${gen}`);
+        if (el) el.textContent = genCounts[gen];
+      });
+
+      // 渲染月份長條圖
+      const maxMonthVotes = Math.max(...Object.values(monthCounts), 0);
+      const monthMeta = [
+        { key: '2027-01', label: '2027 年 1 月' },
+        { key: '2027-02', label: '2027 年 2 月（避開連假）' },
+        { key: '2027-03', label: '2027 年 3 月' }
+      ];
+
+      document.getElementById('month-bars-container').innerHTML = monthMeta.map(item => {
+        const count = monthCounts[item.key];
+        const pct = totalCars > 0 ? Math.round((count / totalCars) * 100) : 0;
+        const isLeading = count > 0 && count === maxMonthVotes;
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <div class="flex items-center space-x-2">
+                <span class="font-bold text-gray-200">${item.label}</span>
+                ${isLeading ? '<span class="text-[9px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-1.5 py-0.5 rounded">LEADING</span>' : ''}
+              </div>
+              <div class="font-mono text-gray-300">
+                <strong class="text-white">${count}</strong> 票 <span class="text-cyan-400 font-bold ml-1">${pct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-[#06070b] rounded-full overflow-hidden border border-gray-800">
+              <div class="bar-fill h-full rounded-full ${isLeading ? 'bg-gradient-to-r from-cyan-400 to-indigo-500' : 'bg-cyan-700/80'}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 渲染北中南區域長條圖
+      const maxRegionVotes = Math.max(...Object.values(regionCounts), 0);
+      const regionMeta = [
+        { key: '北部', label: '北部地區（北北基桃竹）' },
+        { key: '中部', label: '中部地區（苗中彰投）' },
+        { key: '南部', label: '南部地區（雲嘉南高屏）' }
+      ];
+
+      document.getElementById('region-bars-container').innerHTML = regionMeta.map(item => {
+        const count = regionCounts[item.key];
+        const pct = totalCars > 0 ? Math.round((count / totalCars) * 100) : 0;
+        const isLeading = count > 0 && count === maxRegionVotes;
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <div class="flex items-center space-x-2">
+                <span class="font-bold text-gray-200">${item.label}</span>
+                ${isLeading ? '<span class="text-[9px] font-mono bg-indigo-500/25 text-indigo-300 border border-indigo-400/40 px-1.5 py-0.5 rounded">TOP</span>' : ''}
+              </div>
+              <div class="font-mono text-gray-300">
+                <strong class="text-white">${count}</strong> 票 <span class="text-indigo-400 font-bold ml-1">${pct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-[#06070b] rounded-full overflow-hidden border border-gray-800">
+              <div class="bar-fill h-full rounded-full ${isLeading ? 'bg-gradient-to-r from-indigo-500 to-purple-500' : 'bg-indigo-800/80'}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 渲染北中南場地推薦牆
+      renderVenueWall();
+
+      // 渲染贊助夥伴榮譽牆（嚴格隱藏手機號碼）
+      const sponsorListEl = document.getElementById('sponsor-wall-list');
+      const totalSponsorAmt = sponsors.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+      document.getElementById('sponsor-total-amount').textContent = `NT$ ${totalSponsorAmt.toLocaleString('zh-TW')}`;
+
+      if (sponsors.length === 0) {
+        sponsorListEl.innerHTML = `<div class="text-center py-6 text-xs text-gray-500 font-mono">虛位以待，歡迎品牌與熱血車友搶先登記！</div>`;
+      } else {
+        const sorted = [...sponsors].sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0));
+        sponsorListEl.innerHTML = sorted.map(sp => {
+          const isDriver = sp.linkedPlate && sp.linkedPlate !== '無';
+          return `
+            <div class="bg-[#06070b] border border-gray-800/90 rounded-xl px-3.5 py-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(sp.company)}</div>
+                <div class="text-[10px] text-gray-500 flex items-center space-x-2 mt-0.5">
+                  <span>代表：${escapeHtml(sp.contactName)}</span>
+                  ${isDriver ? '<span class="text-cyan-400 font-mono">· Z車友力挺</span>' : '<span class="text-amber-400/80 font-mono">· 合作夥伴</span>'}
+                </div>
+              </div>
+              <div class="flex-shrink-0 font-mono text-xs sm:text-sm font-extrabold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">
+                $${Number(sp.amount).toLocaleString('zh-TW')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function setVenueFilter(region) {
+      currentVenueFilter = region;
+      document.querySelectorAll('.venue-tab').forEach(btn => {
+        if (btn.dataset.filter === region) {
+          btn.className = 'venue-tab py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold transition cursor-pointer';
+        } else {
+          btn.className = 'venue-tab py-2 rounded-xl bg-[#06070b] border border-gray-800 text-gray-400 hover:text-white transition cursor-pointer';
+        }
+      });
+      renderVenueWall();
+    }
+
+    function renderVenueWall() {
+      const venues = appState.venues || [];
+      document.getElementById('venue-count-badge').textContent = `${venues.length} 筆`;
+
+      const filtered = currentVenueFilter === '全部'
+        ? venues
+        : venues.filter(v => v.region === currentVenueFilter);
+
+      const listEl = document.getElementById('venue-wall-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-6 text-xs text-gray-500 font-mono">此區域目前尚無推薦場地，歡迎搶先提報口袋名單！</div>`;
+        return;
+      }
+
+      const regionBadgeColor = {
+        '北部': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+        '中部': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        '南部': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
+      };
+
+      listEl.innerHTML = filtered.map(v => {
+        const badgeStyle = regionBadgeColor[v.region] || 'bg-gray-800 text-gray-300 border-gray-700';
+        return `
+          <div class="bg-[#06070b] border border-gray-800/90 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(v.name)}</div>
+              <span class="flex-shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${badgeStyle}">${escapeHtml(v.region)}</span>
+            </div>
+            ${v.note ? `<p class="text-[11px] text-gray-400 leading-relaxed">${escapeHtml(v.note)}</p>` : ''}
+            <div class="text-[10px] text-gray-500 font-mono">推薦人：${escapeHtml(v.author || '熱心 Z 車友')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. 車友投票表單驗證與送出流程（含防灌票重複車牌攔截與順手推薦場地）
+    // =========================================================================
+    async function handleVoteSubmit(e) {
+      e.preventDefault();
+      hideVoteError();
+
+      const plateInput = document.getElementById('vote-plate');
+      const normalizedPlate = normalizePlate(plateInput.value);
+      const lineName = document.getElementById('vote-line').value.trim();
+      const guests = parseInt(document.getElementById('vote-guests').value, 10) || 1;
+      const genRadio = document.querySelector('input[name="generation"]:checked');
+      const driveModeRadio = document.querySelector('input[name="driveMode"]:checked');
+      const checkedMonths = Array.from(document.querySelectorAll('input[name="months"]:checked')).map(cb => cb.value);
+      const regionRadio = document.querySelector('input[name="region"]:checked');
+      const wantsSponsor = document.getElementById('inline-sponsor-toggle').checked;
+
+      // 選填場地推薦
+      const venueName = document.getElementById('vote-venue-name').value.trim();
+      const venueRegionSelect = document.getElementById('vote-venue-region').value;
+      const venueNote = document.getElementById('vote-venue-note').value.trim();
+
+      if (!isValidTaiwanPlate(normalizedPlate)) {
+        triggerShake(plateInput);
+        return showVoteError('請輸入正確的台灣車牌格式（4～7 碼英數字組合，例如 BHS-0759）。');
+      }
+      if (!lineName) {
+        return showVoteError('請輸入您的 Z4 / Z3 LINE 群組暱稱，方便主辦方核對身分。');
+      }
+      if (!genRadio) {
+        return showVoteError('請選擇您的 BMW Z 系列世代車型（Z3 / E85 / E86 / E89 / G29）。');
+      }
+      if (checkedMonths.length === 0) {
+        return showVoteError('請至少勾選一個 2027 年可配合的月份（1月、2月或3月）。');
+      }
+      if (!regionRadio) {
+        return showVoteError('請選擇您期望的舉辦地點（北部、中部或南部）。');
+      }
+
+      // 若開啟「我也是贊助商」，驗證贊助欄位
+      let sponsorData = null;
+      if (wantsSponsor) {
+        const spCompany = document.getElementById('inline-sp-company').value.trim();
+        const spName = document.getElementById('inline-sp-name').value.trim();
+        const spPhone = document.getElementById('inline-sp-phone').value.trim();
+        const spAmountRadio = document.querySelector('input[name="inlineSponsorAmount"]:checked');
+
+        if (!spCompany || !spName) {
+          return showVoteError('您已開啟贊助選項，請填寫公司／署名與聯絡人姓名。');
+        }
+        if (!isValidTaiwanMobile(spPhone)) {
+          return showVoteError('請輸入正確的台灣手機號碼（09 開頭共 10 碼），僅供主辦方聯繫使用。');
+        }
+        if (!spAmountRadio) {
+          return showVoteError('請勾選預計現金贊助金額級距。');
+        }
+
+        sponsorData = {
+          company: spCompany,
+          contactName: spName,
+          phone: normalizePhone(spPhone),
+          amount: Number(spAmountRadio.value),
+          linkedPlate: normalizedPlate
+        };
+      }
+
+      // 若有填寫推薦場地，建立場地推薦資料
+      let venueRecommendation = null;
+      if (venueName) {
+        venueRecommendation = {
+          region: venueRegionSelect || regionRadio.value,
+          name: venueName,
+          note: venueNote,
+          author: lineName
+        };
+      }
+
+      const driveMode = driveModeRadio ? driveModeRadio.value : 'z_car';
+      const payload = {
+        type: 'vote',
+        plate: normalizedPlate,
+        lineName,
+        generation: genRadio.value,
+        driveMode,
+        guests,
+        months: checkedMonths,
+        region: regionRadio.value,
+        isSponsor: wantsSponsor,
+        sponsorData,
+        venueRecommendation
+      };
+
+      // 檢查本地名單中是否已存在該車牌（防灌票確認視窗）
+      const existingVote = appState.votes.find(v => normalizePlate(v.plate) === normalizedPlate);
+      if (existingVote) {
+        pendingOverwritePayload = payload;
+        openDuplicateModal(existingVote);
+        return;
+      }
+
+      await executeVoteSubmission(payload, false);
+    }
+
+    async function confirmOverwriteVote() {
+      if (!pendingOverwritePayload) return;
+      const payload = pendingOverwritePayload;
+      pendingOverwritePayload = null;
+      closeDuplicateModal();
+      await executeVoteSubmission(payload, true);
+    }
+
+    async function executeVoteSubmission(payload, isUpdate) {
+      const btn = document.getElementById('vote-submit-btn');
+      const btnText = document.getElementById('vote-btn-text');
+      const spinner = document.getElementById('vote-btn-spinner');
+
+      btn.disabled = true;
+      btnText.textContent = isUpdate ? '正在更新投票紀錄...' : '正在寫入車牌與抽獎池...';
+      spinner.classList.remove('hidden');
+
+      try {
+        let serverHandled = false;
+        try {
+          const res = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.votes)) appState.votes = data.votes;
+            if (Array.isArray(data.sponsors)) appState.sponsors = data.sponsors;
+            if (Array.isArray(data.venues)) appState.venues = data.venues;
+            serverHandled = true;
+            isLiveBackend = true;
+          } else if (res.status !== 404) {
+            // 若後端已存在但回傳驗證錯誤或 Airtable 異常，直接顯示真實錯誤訊息方便排錯
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error || `伺服器錯誤 (${res.status})`);
+          }
+        } catch (fetchErr) {
+          if (isLiveBackend || (fetchErr.message && fetchErr.message.includes('伺服器')) || (fetchErr.message && fetchErr.message.includes('Airtable')) || (fetchErr.message && fetchErr.message.includes('截止'))) {
+            throw fetchErr;
+          }
+          serverHandled = false;
+        }
+
+        if (!serverHandled) {
+          const voteRecord = {
+            plate: payload.plate,
+            lineName: payload.lineName,
+            generation: payload.generation,
+            driveMode: payload.driveMode,
+            guests: payload.guests,
+            months: payload.months,
+            region: payload.region,
+            isSponsor: payload.isSponsor
+          };
+
+          const idx = appState.votes.findIndex(v => normalizePlate(v.plate) === payload.plate);
+          if (idx >= 0) {
+            appState.votes[idx] = voteRecord;
+          } else {
+            appState.votes.push(voteRecord);
+          }
+
+          if (payload.isSponsor && payload.sponsorData) {
+            const spIdx = appState.sponsors.findIndex(s => s.linkedPlate === payload.plate);
+            if (spIdx >= 0) {
+              appState.sponsors[spIdx] = payload.sponsorData;
+            } else {
+              appState.sponsors.push(payload.sponsorData);
+            }
+          }
+
+          if (payload.venueRecommendation) {
+            appState.venues.unshift(payload.venueRecommendation);
+          }
+        }
+
+        renderDashboard();
+        openSuccessModal(payload, isUpdate);
+
+        // 重置表單
+        document.getElementById('vote-form').reset();
+        document.getElementById('vote-guests').value = '1';
+        document.getElementById('guests-display').textContent = '1';
+        document.getElementById('plate-normalized-tag').classList.add('hidden');
+        toggleInlineSponsor(false);
+        toggleFamilyCarNote('z_car');
+        bindCheckboxVisualSync();
+      } catch (err) {
+        showVoteError(err.message || '送出過程發生異常，請稍後再試。');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = '確認送出投票並登記 2 萬抽獎';
+        spinner.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 7. 獨立推薦車聚場地表單送出邏輯（免投票）
+    // =========================================================================
+    async function handlePureVenueSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('venue-form-error');
+      errEl.classList.add('hidden');
+
+      const regionRadio = document.querySelector('input[name="pureVenueRegion"]:checked');
+      const name = document.getElementById('pv-name').value.trim();
+      const note = document.getElementById('pv-note').value.trim();
+      const author = document.getElementById('pv-author').value.trim() || '熱心 Z 車友';
+
+      if (!regionRadio) {
+        errEl.textContent = '請選擇推薦場地的所在區域（北部、中部或南部）。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!name) {
+        errEl.textContent = '請輸入推薦的場地、莊園或餐廳名稱。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const submitBtn = document.getElementById('pure-venue-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '正在提交推薦場地...';
+
+      const venuePayload = {
+        type: 'venue',
+        region: regionRadio.value,
+        name,
+        note,
+        author
+      };
+
+      try {
+        let serverHandled = false;
+        try {
+          const res = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(venuePayload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.venues)) appState.venues = data.venues;
+            serverHandled = true;
+            isLiveBackend = true;
+          } else if (res.status !== 404) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error || `伺服器錯誤 (${res.status})`);
+          }
+        } catch (fetchErr) {
+          if (isLiveBackend || (fetchErr.message && (fetchErr.message.includes('伺服器') || fetchErr.message.includes('Airtable')))) {
+            errEl.textContent = fetchErr.message;
+            errEl.classList.remove('hidden');
+            return;
+          }
+          serverHandled = false;
+        }
+
+        if (!serverHandled) {
+          appState.venues.unshift({
+            region: venuePayload.region,
+            name: venuePayload.name,
+            note: venuePayload.note,
+            author: venuePayload.author
+          });
+        }
+
+        setVenueFilter(venuePayload.region);
+        closeVenueModal();
+        document.getElementById('pure-venue-form').reset();
+        showToast(`感謝推薦「${venuePayload.name}」！已加入${venuePayload.region}口袋名單`, 'emerald');
+        document.getElementById('venue-wall-card').scrollIntoView({ behavior: 'smooth' });
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '送出場地推薦';
+      }
+    }
+
+    // =========================================================================
+    // 8. 入口 A：純贊助商意向表單送出邏輯（免投票）
+    // =========================================================================
+    async function handlePureSponsorSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('sponsor-form-error');
+      errEl.classList.add('hidden');
+
+      const company = document.getElementById('sp-company').value.trim();
+      const contactName = document.getElementById('sp-name').value.trim();
+      const phoneRaw = document.getElementById('sp-phone').value.trim();
+      const amountRadio = document.querySelector('input[name="pureSponsorAmount"]:checked');
+
+      if (!company) {
+        errEl.textContent = '請輸入公司名稱、品牌或個人署名。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!contactName) {
+        errEl.textContent = '請輸入聯絡人姓名。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!isValidTaiwanMobile(phoneRaw)) {
+        errEl.textContent = '請輸入正確的台灣聯絡手機（09 開頭共 10 碼）。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!amountRadio) {
+        errEl.textContent = '請選擇預計現金贊助金額級距。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const submitBtn = document.getElementById('pure-sponsor-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '正在登記贊助意向...';
+
+      const sponsorPayload = {
+        type: 'sponsor',
+        company,
+        contactName,
+        phone: normalizePhone(phoneRaw),
+        amount: Number(amountRadio.value),
+        linkedPlate: '無'
+      };
+
+      try {
+        let serverHandled = false;
+        try {
+          const res = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(sponsorPayload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.sponsors)) appState.sponsors = data.sponsors;
+            serverHandled = true;
+            isLiveBackend = true;
+          } else if (res.status !== 404) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error || `伺服器錯誤 (${res.status})`);
+          }
+        } catch (fetchErr) {
+          if (isLiveBackend || (fetchErr.message && (fetchErr.message.includes('伺服器') || fetchErr.message.includes('Airtable')))) {
+            errEl.textContent = fetchErr.message;
+            errEl.classList.remove('hidden');
+            return;
+          }
+          serverHandled = false;
+        }
+
+        if (!serverHandled) {
+          appState.sponsors.push({
+            company: sponsorPayload.company,
+            contactName: sponsorPayload.contactName,
+            amount: sponsorPayload.amount,
+            linkedPlate: '無'
+          });
+        }
+
+        renderDashboard();
+        closeSponsorModal();
+        document.getElementById('pure-sponsor-form').reset();
+        showToast(`感謝 ${company} 力挺！已登記 NT$${sponsorPayload.amount.toLocaleString('zh-TW')} 贊助意向（現場可自由調整）`, 'amber');
+        document.getElementById('live-dashboard').scrollIntoView({ behavior: 'smooth' });
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '送出贊助意向（無需先付款）';
+      }
+    }
+
+    // =========================================================================
+    // 9. 彈窗與 UI 輔助函式
+    // =========================================================================
+    function openVenueModal() {
+      const modal = document.getElementById('venue-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVenueModal() {
+      const modal = document.getElementById('venue-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openSponsorModal() {
+      const modal = document.getElementById('sponsor-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSponsorModal() {
+      const modal = document.getElementById('sponsor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchToDriverSponsor() {
+      closeSponsorModal();
+      const toggle = document.getElementById('inline-sponsor-toggle');
+      toggle.checked = true;
+      toggleInlineSponsor(true);
+      document.getElementById('vote-section').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('vote-plate').focus(), 450);
+    }
+
+    function openDuplicateModal(existingVote) {
+      document.getElementById('dup-plate-text').textContent = existingVote.plate;
+      const monthsStr = (existingVote.months || []).map(m => m.replace('2027-0', '2027/').concat('月')).join('、');
+      const modeLabel = existingVote.driveMode === 'family_car' ? '家庭組（非 Z 車到場）' : '開 Z 本車到場';
+      document.getElementById('dup-old-summary').innerHTML = `
+        <div class="text-gray-500 mb-1">原登記紀錄：</div>
+        <div>暱稱：<span class="text-gray-200">${escapeHtml(existingVote.lineName)}</span>（${escapeHtml(existingVote.generation)} · ${modeLabel}）</div>
+        <div>月份：<span class="text-gray-200">${escapeHtml(monthsStr)}</span></div>
+        <div>地點：<span class="text-gray-200">${escapeHtml(existingVote.region)}</span> · 出席 <span class="text-gray-200">${existingVote.guests} 人</span></div>
+      `;
+      const modal = document.getElementById('duplicate-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDuplicateModal() {
+      const modal = document.getElementById('duplicate-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openSuccessModal(payload, isUpdate) {
+      document.getElementById('success-modal-title').textContent = isUpdate
+        ? '投票紀錄已成功覆蓋更新！'
+        : '投票與 2 萬抽獎登記成功！';
+
+      const isFamilyCar = payload.driveMode === 'family_car';
+      document.getElementById('success-modal-subtitle').textContent = isFamilyCar
+        ? '家庭組報到請出示 Z 車行照照片（或與愛車合照）核對車牌，即可啟用抽獎資格！（非 Z 車請自行停放一般停車場）'
+        : '請務必於車聚當天駕駛本車完成現場報到以啟用抽獎資格。';
+
+      const monthsLabel = payload.months.map(m => m.replace('2027-0', '2027年') + '月').join('、');
+      const driveModeText = isFamilyCar
+        ? '家庭組（開其他非 Z 車到場）'
+        : '駕駛 Z3 / Z4 本車進主車陣';
+
+      let extraRows = '';
+      if (payload.venueRecommendation) {
+        extraRows += `
+          <div class="pt-2 mt-2 border-t border-gray-800 text-emerald-300">
+            📍 已收錄您的場地推薦：[${escapeHtml(payload.venueRecommendation.region)}] ${escapeHtml(payload.venueRecommendation.name)}
+          </div>
+        `;
+      }
+      if (payload.isSponsor && payload.sponsorData) {
+        extraRows += `
+          <div class="pt-2 mt-2 border-t border-gray-800 text-amber-300">
+            🎁 同步登記贊助意向：${escapeHtml(payload.sponsorData.company)}（NT$${payload.sponsorData.amount.toLocaleString('zh-TW')} · 現場可自由調整）
+          </div>
+        `;
+      }
+
+      document.getElementById('success-ticket-box').innerHTML = `
+        <div class="flex justify-between"><span class="text-gray-500">抽獎 Z 車牌</span><span class="text-cyan-400 font-extrabold text-sm tracking-widest">${escapeHtml(payload.plate)}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">LINE 暱稱</span><span class="text-white">${escapeHtml(payload.lineName)}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Z 系列世代</span><span class="text-white">${escapeHtml(payload.generation)}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-gray-500 flex-shrink-0">到場方式</span><span class="${isFamilyCar ? 'text-purple-300' : 'text-emerald-300'} text-right">${driveModeText}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">預計出席</span><span class="text-white">${payload.guests} 人（含車主）</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">票選月份</span><span class="text-cyan-300">${escapeHtml(monthsLabel)}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">期望地點</span><span class="text-indigo-300 font-bold">${escapeHtml(payload.region)}地區</span></div>
+        ${extraRows}
+      `;
+
+      const modal = document.getElementById('success-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSuccessModal() {
+      const modal = document.getElementById('success-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('live-dashboard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showVoteError(msg) {
+      const box = document.getElementById('vote-form-error');
+      document.getElementById('vote-form-error-text').textContent = msg;
+      box.classList.remove('hidden');
+      triggerShake(box);
+    }
+
+    function hideVoteError() {
+      document.getElementById('vote-form-error').classList.add('hidden');
+    }
+
+    function triggerShake(el) {
+      el.classList.remove('animate-shake');
+      void el.offsetWidth;
+      el.classList.add('animate-shake');
+    }
+
+    function copyShareUrl() {
+      const temp = document.createElement('textarea');
+      temp.value = window.location.href;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('已複製活動投票網址，快貼到 Z4 / Z3 群組揪車友！', 'cyan');
+    }
+
+    function showToast(message, theme = 'cyan') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      let colorStyle = 'bg-cyan-400 text-black border-cyan-300';
+      if (theme === 'amber') colorStyle = 'bg-amber-400 text-black border-amber-300';
+      if (theme === 'emerald') colorStyle = 'bg-emerald-400 text-black border-emerald-300';
+
+      toast.className = `${colorStyle} border font-bold text-xs px-4 py-3 rounded-xl shadow-2xl max-w-xs sm:max-w-sm transition-all duration-300 pointer-events-auto`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
