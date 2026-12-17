@@ -49,7 +49,7 @@ tailwind.config = {
 
 <div id="background-micro-wall" class="fixed inset-0 grid grid-cols-8 sm:grid-cols-12 md:grid-cols-16 lg:grid-cols-20 gap-1 p-2 opacity-25 pointer-events-auto z-0 overflow-hidden select-none">
 </div>
-<div class="fixed inset-0 bg-gradient-to-b from-[#06070b]/90 via-[#06070b]/80 to-[#06070b] pointer-events-none z-1"></div>
+<div class="fixed inset-0 bg-gradient-to-b from-[#06070b]/90 via-[#06070b]/80 to-[#06070b] pointer-events-none z-[1]"></div>
 
 <header class="border-b border-gray-800/60 bg-[#06070b]/85 backdrop-blur-xl sticky top-0 z-40">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -72,7 +72,7 @@ tailwind.config = {
       </button>
       <span class="hidden sm:inline-flex text-[10px] font-mono text-cyan-400 bg-cyan-950/40 px-3 py-1 rounded-full border border-cyan-500/20 shadow-inner items-center space-x-1.5">
         <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
-        <span>SECURE NODE ACTIVE</span>
+        <span>S3 NODE ACTIVE</span>
       </span>
     </div>
   </div>
@@ -484,8 +484,16 @@ tailwind.config = {
 </footer>
 
 <script>
-// 精準對齊 S3 儲存桶
-const NAS_DOMAIN = 'https://thecarfolio-images-2026.s3.ap-northeast-1.amazonaws.com';
+// 統一使用 AWS S3 儲存桶作為唯一圖片與 JSON 資料庫來源
+const S3_DOMAIN = 'https://thecarfolio-images-2026.s3.ap-northeast-1.amazonaws.com';
+
+// 統一解析 S3 資源路徑（避免重複拼接或混用舊路徑）
+function resolveS3Url(path, plate = '') {
+  if (!path) return '';
+  if (path.startsWith('http') || path.startsWith('data:')) return path;
+  const cleanPath = path.replace(/^\/+/, '');
+  return plate ? `${S3_DOMAIN}/${plate}/${cleanPath}` : `${S3_DOMAIN}/${cleanPath}`;
+}
 
 const DIVERSE_MICRO_CARS = [
   "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=300&q=80",
@@ -519,25 +527,10 @@ const DIVERSE_MICRO_CARS = [
   "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?auto=format&fit=crop&w=300&q=80",
   "https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=300&q=80",
   "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=300&q=80",
   "https://images.unsplash.com/photo-1541443131876-44503de71cce?auto=format&fit=crop&w=300&q=80",
   "https://images.unsplash.com/photo-1517524208051-78923a54b9d0?auto=format&fit=crop&w=300&q=80",
   "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1570733577511-460d297779f4?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1607853585997-e354a973d42e?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=300&q=80",
-  "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=300&q=80"
+  "https://images.unsplash.com/photo-1570733577511-460d297779f4?auto=format&fit=crop&w=300&q=80"
 ];
 
 let ambientTimer = null;
@@ -729,9 +722,9 @@ async function loadHomeGrid() {
     try {
         let cars = [];
         try {
-            const res = await fetch(`${NAS_DOMAIN}/cars.json?t=${Date.now()}`);
+            const res = await fetch(`${S3_DOMAIN}/cars.json?t=${Date.now()}`);
             if (res.ok) cars = await res.json();
-            else throw new Error('NAS offline');
+            else throw new Error('S3 cars.json unavailable');
         } catch {
             cars = [...LOCAL_MOCK_DB.cars];
         }
@@ -753,7 +746,7 @@ async function loadHomeGrid() {
 
         gridContainer.innerHTML = '';
         cars.forEach(car => {
-            const coverUrl = car.cover.startsWith('http') || car.cover.startsWith('data:') ? car.cover : `${NAS_DOMAIN}/${car.cover}`;
+            const coverUrl = resolveS3Url(car.cover);
             const cleanCarPlate = car.plate ? car.plate.split('/')[0].trim().toUpperCase() : '';
             const card = `
                 <div onclick="quickSelectPlate('${cleanCarPlate}')" class="group relative block aspect-square rounded-2xl overflow-hidden bg-[#0f1117] border border-gray-800/80 cursor-pointer hover:border-cyan-500 transition-all duration-300 shadow-xl">
@@ -767,7 +760,7 @@ async function loadHomeGrid() {
             gridContainer.insertAdjacentHTML('beforeend', card);
         });
     } catch (err) {
-        gridContainer.innerHTML = `<div class="col-span-full py-12 text-center text-gray-600 text-xs font-mono">ENCRYPTED VAULT OFFLINE</div>`;
+        gridContainer.innerHTML = `<div class="col-span-full py-12 text-center text-gray-600 text-xs font-mono">S3 VAULT OFFLINE</div>`;
     }
 }
 
@@ -816,8 +809,8 @@ async function loadAndShowVault(cleanPlate) {
     const localDraft = localStorage.getItem(`thecarfolio_draft_${cleanPlate}`);
     let profileData = null;
     try {
-        // 精準抓取 S3 中的 profiles/車牌.json
-        const profileRes = await fetch(`${NAS_DOMAIN}/profiles/${cleanPlate}.json?t=${Date.now()}`);
+        // 統一從 AWS S3 讀取 profiles/<車牌>.json
+        const profileRes = await fetch(`${S3_DOMAIN}/profiles/${cleanPlate}.json?t=${Date.now()}`);
         if (profileRes.ok) {
             profileData = await profileRes.json();
         } else {
@@ -831,7 +824,7 @@ async function loadAndShowVault(cleanPlate) {
         } else {
             profileData = {
                 name: `${cleanPlate} // CUSTOM VAULT`,
-                bio: `⚡ Verified Custom Vault Record\n🏁 Plate: ${cleanPlate}\n📍 THECARFOLIO Cloud Storage`,
+                bio: `⚡ Verified Custom Vault Record\n🏁 Plate: ${cleanPlate}\n📍 THECARFOLIO S3 Cloud Storage`,
                 avatar: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=200&q=80",
                 albums: []
             };
@@ -896,7 +889,7 @@ function renderIGProfile(profile, plate, totalPhotos, totalAlbums) {
   }
 
   if (profile.avatar) {
-      const avUrl = profile.avatar.startsWith('http') || profile.avatar.startsWith('data:') ? profile.avatar : `${NAS_DOMAIN}/${plate}/${profile.avatar}`;
+      const avUrl = resolveS3Url(profile.avatar, plate);
       profileAvatar.src = avUrl;
       lbAvatar.src = avUrl;
   } else {
@@ -935,8 +928,7 @@ function renderAlbums(albums, plate) {
   }
 
   albums.forEach((album, index) => {
-    const rawCover = album.cover || '';
-    const coverUrl = rawCover.startsWith('http') || rawCover.startsWith('data:') ? rawCover : `${NAS_DOMAIN}/${plate}/${rawCover}`;
+    const coverUrl = resolveS3Url(album.cover || '', plate);
     const circleDiv = document.createElement('div');
     circleDiv.className = "flex flex-col items-center flex-shrink-0 cursor-pointer group w-16 sm:w-20 relative";
     
@@ -993,7 +985,7 @@ function renderGallery(photoPaths, plate, albumTitle) {
   currentGalleryPlate = plate;
 
   photoPaths.forEach((path, index) => {
-    const imgUrl = path.startsWith('http') || path.startsWith('data:') ? path : `${NAS_DOMAIN}/${plate}/${path}`;
+    const imgUrl = resolveS3Url(path, plate);
     const div = document.createElement('div');
     div.className = "aspect-square bg-black relative group cursor-pointer overflow-hidden rounded-xl border border-gray-900";
     div.innerHTML = `<img src="${imgUrl}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">`;
@@ -1083,9 +1075,7 @@ function openGarageBuilder(prefillPlate = '') {
         bBio.value = currentProfileCache.bio || '';
         
         if (currentProfileCache.avatar) {
-            currentUploadedAvatarData = currentProfileCache.avatar.startsWith('http') || currentProfileCache.avatar.startsWith('data:') 
-                ? currentProfileCache.avatar 
-                : `${NAS_DOMAIN}/${targetPlate}/${currentProfileCache.avatar}`;
+            currentUploadedAvatarData = resolveS3Url(currentProfileCache.avatar, targetPlate);
             previewAvatarImg.src = currentUploadedAvatarData;
             previewAvatarImg.classList.remove('hidden');
             previewAvatarText.classList.add('hidden');
@@ -1150,7 +1140,7 @@ document.getElementById('garage-builder-form').addEventListener('submit', async 
 
     const submitBtnEl = document.getElementById('builder-submit-btn');
     submitBtnEl.disabled = true;
-    submitBtnEl.textContent = '正在同步至雲端金庫...';
+    submitBtnEl.textContent = '正在同步至 AWS S3...';
 
     localStorage.setItem(`thecarfolio_draft_${cleanPlate}`, JSON.stringify(payload));
     const customList = JSON.parse(localStorage.getItem('thecarfolio_custom_plates') || '[]');
@@ -1304,7 +1294,7 @@ lbPrevBtn.addEventListener('click', () => {
 });
 function showLightboxPhoto(idx) {
   const path = currentGalleryPhotos[idx];
-  const imgUrl = path.startsWith('http') || path.startsWith('data:') ? path : `${NAS_DOMAIN}/${currentGalleryPlate}/${path}`;
+  const imgUrl = resolveS3Url(path, currentGalleryPlate);
   lightboxImg.src = imgUrl;
   lbCounter.textContent = `${idx + 1} / ${currentGalleryPhotos.length}`;
   lbFilename.textContent = path.split('/').pop() || 'photo.jpg';
