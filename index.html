@@ -85,13 +85,24 @@ tailwind.config = {
     );
   }
 
-  /* 電影感慢速推鏡 */
+  /* 北區電影感慢速推鏡 */
   @keyframes cinemaZoom {
     0% { transform: scale(1.0); }
     100% { transform: scale(1.07); }
   }
   .hero-cinema-zoom {
     animation: cinemaZoom 18s ease-out infinite alternate;
+    will-change: transform, opacity;
+  }
+
+  /* 南區車主展間微景深氛圍光影（保留車身輪廓與車庫光條，但不與前景銳利卡片打架） */
+  @keyframes southDrift {
+    0% { transform: scale(1.06); }
+    100% { transform: scale(1.13); }
+  }
+  .south-ambient-img {
+    filter: blur(7px) saturate(1.22) brightness(0.86);
+    animation: southDrift 22s ease-in-out infinite alternate;
     will-change: transform, opacity;
   }
 
@@ -153,10 +164,10 @@ tailwind.config = {
 
 <main class="flex-grow w-full relative z-10">
 
-  <!-- ==================== 1. 首頁：液態玻璃超跑 HUD 主視覺 ==================== -->
+  <!-- ==================== 1. 首頁：北（車聚）— 中（純黑分界）— 南（車主氛圍） ==================== -->
   <div id="search-container" class="transition-all duration-300">
 
-    <!-- Full-Bleed 雙圖層無縫幻燈片 Hero -->
+    <!-- 【北區大視窗】Full-Bleed 車聚雙圖層無縫幻燈片 Hero -->
     <section class="relative w-full min-h-[76vh] sm:min-h-[86vh] flex flex-col justify-between overflow-hidden bg-[#050608]">
       <!-- 雙圖層 Crossfade 背景實拍大圖 -->
       <div class="absolute inset-0 z-0 overflow-hidden bg-[#050608]">
@@ -182,7 +193,7 @@ tailwind.config = {
       <!-- 下半部：極簡背景出處角標 ＋ 懸浮液態玻璃車牌搜尋座艙 -->
       <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-7 sm:pb-11 pt-36 sm:pt-48">
         <div class="max-w-lg">
-          <!-- 隨幻燈片同步更新的背景照片出處小角標（不搶主視覺，點擊可進該場活動） -->
+          <!-- 隨幻燈片同步更新的背景照片出處小角標 -->
           <div class="mb-3">
             <button type="button" id="hero-event-trigger" class="inline-flex items-center gap-2 liquid-glass-dark hover:bg-white/15 rounded-full pl-3 pr-2.5 py-1 text-[11px] text-white/85 hover:text-white transition cursor-pointer group">
               <span class="w-1.5 h-1.5 rounded-full bg-white/80 flex-shrink-0"></span>
@@ -225,68 +236,112 @@ tailwind.config = {
       </div>
     </section>
 
-    <!-- 下半部策展內容流 -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16 pb-20 pt-2">
+    <!-- 【中段純黑分界帶】歷年車聚特輯 ＋ 2027 Z4 年度大會師橫幅 -->
+    <div class="relative z-10 bg-[#050608]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14 py-10 sm:py-16">
 
-      <!-- 歷年車聚特輯（純淨無遮擋照片＋底部極簡資訊） -->
-      <section id="home-events-section">
-        <div class="flex items-end justify-between mb-4">
-          <div>
-            <p class="text-[10px] font-hud tracking-[0.22em] text-white/45 uppercase mb-0.5">MEET ARCHIVES</p>
-            <h2 class="text-base sm:text-xl font-bold text-white tracking-tight">歷年車聚特輯</h2>
-          </div>
-          <div class="hidden sm:flex items-center gap-2">
-            <button type="button" onclick="scrollEventsTrack(-1)" class="w-8 h-8 rounded-full liquid-pill text-white/80 hover:text-white flex items-center justify-center cursor-pointer" title="向左">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-            </button>
-            <button type="button" onclick="scrollEventsTrack(1)" class="w-8 h-8 rounded-full liquid-pill text-white/80 hover:text-white flex items-center justify-center cursor-pointer" title="向右">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-            </button>
-          </div>
-        </div>
-
-        <div id="events-banner-track" class="flex gap-3.5 sm:gap-5 overflow-x-auto pb-2 snap-x snap-mandatory no-scrollbar scroll-smooth">
-        </div>
-      </section>
-
-      <!-- 2027 Z4 & Z3 大會師 極簡液態玻璃橫幅 -->
-      <section>
-        <a href="/z4.html" class="group relative block rounded-2xl sm:rounded-3xl overflow-hidden liquid-glass p-4 sm:p-6 hover:border-white/30 transition">
-          <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-white/[0.06] blur-3xl pointer-events-none group-hover:bg-white/[0.1] transition"></div>
-          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="inline-flex items-center gap-2 text-[10px] font-hud tracking-[0.2em] text-amber-300/90 uppercase">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                <span>UPCOMING 2027 ANNUAL MEET</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">2027 全台 BMW Z4 &amp; Z3 年度大會師</h3>
-              <p class="text-xs text-white/55">參與日期地點票選與 2 萬元抽獎登記，推薦北中南夢幻聚會場地。</p>
+        <!-- 歷年車聚特輯（純淨無遮擋照片＋底部極簡資訊） -->
+        <section id="home-events-section">
+          <div class="flex items-end justify-between mb-4">
+            <div>
+              <p class="text-[10px] font-hud tracking-[0.22em] text-white/45 uppercase mb-0.5">MEET ARCHIVES</p>
+              <h2 class="text-base sm:text-xl font-bold text-white tracking-tight">歷年車聚特輯</h2>
             </div>
-            <span class="self-start sm:self-center inline-flex items-center gap-1.5 bg-white text-black font-hud font-bold text-xs tracking-wider px-4 py-2.5 rounded-full group-hover:scale-[1.03] transition flex-shrink-0">
-              <span>前往投票登記</span>
-              <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </span>
+            <div class="hidden sm:flex items-center gap-2">
+              <button type="button" onclick="scrollEventsTrack(-1)" class="w-8 h-8 rounded-full liquid-pill text-white/80 hover:text-white flex items-center justify-center cursor-pointer" title="向左">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              </button>
+              <button type="button" onclick="scrollEventsTrack(1)" class="w-8 h-8 rounded-full liquid-pill text-white/80 hover:text-white flex items-center justify-center cursor-pointer" title="向右">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+            </div>
           </div>
-        </a>
-      </section>
 
-      <!-- 精選車主展間（雜誌直幅拼貼節奏） -->
-      <section id="home-grid-section">
-        <div class="flex items-end justify-between mb-4">
-          <div>
-            <p class="text-[10px] font-hud tracking-[0.22em] text-white/45 uppercase mb-0.5">CURATED GARAGE</p>
-            <h2 class="text-base sm:text-xl font-bold text-white tracking-tight">精選車主展間</h2>
+          <div id="events-banner-track" class="flex gap-3.5 sm:gap-5 overflow-x-auto pb-2 snap-x snap-mandatory no-scrollbar scroll-smooth">
           </div>
-          <button type="button" onclick="openGarageBuilder()" class="text-xs text-white/60 hover:text-white transition cursor-pointer flex items-center gap-1">
-            <span>加入你的愛車</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-          </button>
-        </div>
+        </section>
 
-        <div id="car-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-        </div>
-      </section>
+        <!-- 2027 Z4 & Z3 大會師 極簡液態玻璃橫幅 -->
+        <section>
+          <a href="/z4.html" class="group relative block rounded-2xl sm:rounded-3xl overflow-hidden liquid-glass p-4 sm:p-6 hover:border-white/30 transition">
+            <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-white/[0.06] blur-3xl pointer-events-none group-hover:bg-white/[0.1] transition"></div>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="inline-flex items-center gap-2 text-[10px] font-hud tracking-[0.2em] text-amber-300/90 uppercase">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span>UPCOMING 2027 ANNUAL MEET</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">2027 全台 BMW Z4 &amp; Z3 年度大會師</h3>
+                <p class="text-xs text-white/55">參與日期地點票選與 2 萬元抽獎登記，推薦北中南夢幻聚會場地。</p>
+              </div>
+              <span class="self-start sm:self-center inline-flex items-center gap-1.5 bg-white text-black font-hud font-bold text-xs tracking-wider px-4 py-2.5 rounded-full group-hover:scale-[1.03] transition flex-shrink-0">
+                <span>前往投票登記</span>
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+              </span>
+            </div>
+          </a>
+        </section>
+
+      </div>
     </div>
+
+    <!-- 【南區大視窗】精選車主展間 ＋ 車主實拍微景深雙圖層隨機背景輪播 -->
+    <section id="home-grid-section" class="relative w-full min-h-[72vh] sm:min-h-[82vh] overflow-hidden bg-[#050608] flex flex-col justify-between">
+      <!-- 南區雙圖層 Crossfade 微景深背景（自動抓取最新車主與相簿實拍隨機輪播，支援卡片懸停即時切換） -->
+      <div class="absolute inset-0 z-0 overflow-hidden bg-[#050608] pointer-events-none">
+        <img id="south-bg-a" src="" alt="" class="absolute inset-0 w-full h-full object-cover south-ambient-img transition-opacity duration-1000 ease-in-out opacity-0">
+        <img id="south-bg-b" src="" alt="" class="absolute inset-0 w-full h-full object-cover south-ambient-img transition-opacity duration-1000 ease-in-out opacity-0">
+        <!-- 柔和氛圍壓暗＋上下無縫融黑漸層（與中段純黑分界帶與底部頁尾無縫銜接） -->
+        <div class="absolute inset-0 bg-[#050608]/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#050608] via-[#050608]/20 to-[#050608]"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#050608]/60 via-transparent to-[#050608]/40"></div>
+      </div>
+
+      <!-- 前景精選車主展示內容 -->
+      <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-16 sm:pb-20 flex-grow flex flex-col justify-between">
+        <div>
+          <!-- 頂部標題與南區背景出處角標 -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+            <div>
+              <p class="text-[10px] font-hud tracking-[0.24em] text-white/55 uppercase mb-1 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-white/80"></span>
+                <span>CURATED GARAGE · NEW ARRIVALS</span>
+              </p>
+              <h2 class="text-lg sm:text-2xl font-bold text-white tracking-tight">精選車主展間</h2>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-2.5 flex-wrap">
+              <!-- 當前南區底圖所屬車主標示（點擊直接前往該車主展間） -->
+              <button type="button" id="south-credit-pill" class="hidden inline-flex items-center gap-2 liquid-glass-dark hover:bg-white/15 rounded-full pl-3 pr-2.5 py-1.5 text-[11px] text-white/85 hover:text-white transition cursor-pointer group">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
+                <span class="text-[9px] font-hud tracking-widest text-white/45 uppercase">BACKDROP</span>
+                <span id="south-credit-plate" class="font-hud font-bold tracking-wider text-white">BHS0759</span>
+                <span id="south-credit-model" class="text-white/55 truncate max-w-[130px] hidden sm:inline"></span>
+                <span class="text-[10px] text-white/60 group-hover:translate-x-0.5 transition">↗</span>
+              </button>
+
+              <button type="button" onclick="openGarageBuilder()" class="liquid-pill rounded-full px-3.5 py-1.5 text-xs text-white/85 hover:text-white transition cursor-pointer flex items-center gap-1">
+                <span>＋ 加入你的愛車</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 車主卡片網格 -->
+          <div id="car-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          </div>
+        </div>
+
+        <!-- 南區底部 HUD 幻燈片刻度與計數 -->
+        <div class="mt-8 sm:mt-12 flex items-center justify-between gap-4">
+          <div id="south-dots" class="flex items-center gap-1.5"></div>
+          <div id="south-counter-wrap" class="hidden items-center gap-3 text-[10px] font-hud tracking-[0.22em] text-white/55 uppercase">
+            <span class="hidden sm:inline-block w-16 h-2 hud-ticks opacity-55"></span>
+            <span id="south-slide-counter">01 / 01</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <!-- ==================== 2. 單場活動瀑布流相簿（純淨攝影集） ==================== -->
@@ -370,7 +425,7 @@ tailwind.config = {
       </button>
     </div>
 
-    <!-- 未建檔車主一鍵認領提示條（有活動照但尚未註冊時顯示） -->
+    <!-- 未建檔車主一鍵認領提示條 -->
     <div id="claim-banner" class="hidden mx-4 mt-4 liquid-glass rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
       <div class="min-w-0">
         <p id="claim-banner-text" class="text-xs font-medium text-white truncate">已收錄車聚寫真，尚未填寫車主名片</p>
@@ -448,7 +503,7 @@ tailwind.config = {
       </div>
     </div>
 
-    <!-- 滿版 3 欄無框照片牆（對齊 IG 手機第一屏即見照片） -->
+    <!-- 滿版 3 欄無框照片牆 -->
     <div id="results-container" class="grid grid-cols-3 gap-[2px] sm:gap-1.5 sm:px-6 min-h-[240px]">
     </div>
   </section>
@@ -572,6 +627,25 @@ tailwind.config = {
       <button type="submit" id="ugc-submit-btn" class="w-full bg-white hover:bg-white/90 text-black font-bold py-3 rounded-xl text-xs tracking-wider cursor-pointer transition">
         上傳並建立相簿
       </button>
+    </form>
+  </div>
+</div>
+
+<!-- 刪除個人相簿驗證視窗 -->
+<div id="delete-album-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-xl hidden flex items-center justify-center p-4">
+  <div class="liquid-glass-dark rounded-3xl p-6 max-w-sm w-full relative">
+    <button type="button" onclick="closeDeleteAlbumModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full liquid-pill text-white/70 hover:text-white flex items-center justify-center cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    </button>
+    <p class="text-[10px] font-hud tracking-[0.22em] text-white/45 uppercase mb-1">DELETE ALBUM</p>
+    <h3 class="text-base font-bold text-white mb-1">刪除個人相簿</h3>
+    <p id="delete-album-desc" class="text-xs text-white/55 mb-4">請輸入車主管理密碼 (PIN) 確認刪除此相簿。</p>
+    <form id="delete-album-form" class="space-y-3">
+      <input type="password" id="delete-album-pin" placeholder="輸入車主 PIN 碼" required class="w-full bg-white/[0.05] border border-white/20 rounded-xl px-3.5 py-2.5 text-white text-sm font-hud tracking-widest focus:outline-none focus:border-red-400">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closeDeleteAlbumModal()" class="liquid-pill text-white/80 hover:text-white text-xs font-medium py-2.5 rounded-xl cursor-pointer">取消</button>
+        <button type="submit" id="delete-album-submit-btn" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold py-2.5 rounded-xl transition cursor-pointer">確認刪除</button>
+      </div>
     </form>
   </div>
 </div>
@@ -701,10 +775,14 @@ tailwind.config = {
 <script>
 const S3_DOMAIN = 'https://thecarfolio-images-2026.s3.ap-northeast-1.amazonaws.com';
 
+// 統一解析 S3 資源路徑（安全辨識絕對網址、data URI、events/ 與 profiles/）
 function resolveS3Url(path, plate = '') {
   if (!path) return '';
   if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) return path;
   const cleanPath = path.replace(/^\/+/, '');
+  if (cleanPath.startsWith('events/') || cleanPath.startsWith('profiles/')) {
+    return `${S3_DOMAIN}/${cleanPath}`;
+  }
   return plate ? `${S3_DOMAIN}/${plate}/${cleanPath}` : `${S3_DOMAIN}/${cleanPath}`;
 }
 
@@ -819,6 +897,7 @@ const ownerModal = document.getElementById('owner-modal');
 const garageBuilderModal = document.getElementById('garage-builder-modal');
 const ugcModal = document.getElementById('ugc-album-modal');
 const disputeModal = document.getElementById('dispute-modal');
+const deleteAlbumModal = document.getElementById('delete-album-modal');
 
 // 全域狀態
 let errorTimeout;
@@ -828,17 +907,28 @@ let currentOwnAlbums = []; // 嚴格只存車主自己的相簿（避免把官�
 let currentUploadedAvatarData = '';
 let currentUgcPhotos = [];
 let lastOpenedEventId = null;
+let pendingDeleteAlbum = null;
 
 let eventsCache = [];
 let currentEventObj = null;
 let currentEventFilter = '全部照片';
 
-// 雙圖層幻燈片狀態
+// 北區：雙圖層車聚幻燈片狀態
 let heroSlides = [];
 let heroSlideIndex = 0;
 let heroSlideTimer = null;
 let heroActiveLayer = 'a';
 let heroRenderSeq = 0;
+
+// 南區：車主氛圍背景雙圖層輪播與懸停連動狀態
+let southSlides = [];
+let southSlideIndex = 0;
+let southSlideTimer = null;
+let southActiveLayer = 'a';
+let southRenderSeq = 0;
+let southHoverPaused = false;
+let southHoverRestoreTimer = null;
+let southPlateMetaMap = new Map(); // plate -> { plate, model, cover, albumPhotos: [] }
 
 let lightboxState = { mode: 'gallery', items: [], index: 0 };
 
@@ -889,7 +979,7 @@ window.addEventListener('popstate', async () => {
 });
 
 // ========================
-// 1. 首頁雙圖層無縫幻燈片 Hero 與車聚特輯
+// 1. 北區：首頁雙圖層無縫幻燈片 Hero 與車聚特輯
 // ========================
 async function fetchEventsData() {
   try {
@@ -921,7 +1011,7 @@ function normalizeEventPhotos(photos) {
   }).filter(p => p.url);
 }
 
-// 智慧抽取精選幻燈片：單場抽 8 張（封面＋大合照＋均勻車陣）；多場抽最新 3 場混播（最新一場為主軸）
+// 智慧抽取北區車聚幻燈片
 function sampleEventSlides(ev, maxCount) {
   const photos = normalizeEventPhotos(ev.photos);
   const pickedUrls = [];
@@ -936,14 +1026,11 @@ function sampleEventSlides(ev, maxCount) {
     }
   };
 
-  // 1. 先放封面
   if (ev.cover) pushUnique(ev.cover);
 
-  // 2. 優先挑大合照（最多 2 張）
   const groupPhotos = photos.filter(p => p.tag === '大合照');
   groupPhotos.slice(0, 2).forEach(p => pushUnique(p.url));
 
-  // 3. 剩餘名額從全場均勻取樣，讓每一輪都能看到不同車款與角度
   const remaining = photos.filter(p => !seen.has(resolveS3Url(p.url)));
   const need = maxCount - pickedUrls.length;
   if (need > 0 && remaining.length > 0) {
@@ -1007,7 +1094,6 @@ function renderHeroSlide(idx) {
     if (preloader.complete) applyCrossfade();
   }
 
-  // 靜默預載下一張圖，確保下次切換 0 延遲
   if (heroSlides.length > 1) {
     const nextSlide = heroSlides[(heroSlideIndex + 1) % heroSlides.length];
     if (nextSlide && nextSlide.url) {
@@ -1016,7 +1102,6 @@ function renderHeroSlide(idx) {
     }
   }
 
-  // 同步更新極簡出處角標與右上計數
   const pillTitle = document.getElementById('hero-event-pill-title');
   const pillDate = document.getElementById('hero-event-pill-date');
   const counterEl = document.getElementById('hero-slide-counter');
@@ -1031,7 +1116,6 @@ function renderHeroSlide(idx) {
     triggerEl.onclick = () => openEventAlbum(slide.eventId);
   }
 
-  // 更新刻度點
   const dotsWrap = document.getElementById('hero-dots');
   if (dotsWrap) {
     dotsWrap.innerHTML = '';
@@ -1067,8 +1151,9 @@ function resetHeroAutoPlay() {
 }
 
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && heroSlides.length > 1) {
-    resetHeroAutoPlay();
+  if (!document.hidden) {
+    if (heroSlides.length > 1) resetHeroAutoPlay();
+    if (southSlides.length > 1) resetSouthAutoPlay();
   }
 });
 
@@ -1088,7 +1173,6 @@ async function loadHomeEvents() {
     const coverUrl = resolveS3Url(ev.cover || (photos[0] ? photos[0].url : ''));
     const subMeta = [ev.date, ev.location].filter(Boolean).join(' · ');
 
-    // 純淨卡片：照片 100% 無厚框遮擋，標題與日期縮小排在照片正下方
     const card = document.createElement('div');
     card.className = 'group flex-shrink-0 w-[78%] sm:w-[340px] md:w-[380px] cursor-pointer snap-start';
     card.innerHTML = `
@@ -1295,8 +1379,248 @@ function shareCurrentEvent() {
 }
 
 // ========================
-// 3. 精選車主牆與快捷車牌
+// 3. 南區：精選車主展間 ＋ 隨機實拍微景深背景輪播 ＋ 懸停光影連動
 // ========================
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// 執行南區雙圖層 Crossfade 換底圖（支援輪播與滑鼠懸停即時切換）
+function crossfadeSouthBackdrop(url, plate, model, updateCounter = true) {
+  if (!url) return;
+  const reqId = ++southRenderSeq;
+  const imgA = document.getElementById('south-bg-a');
+  const imgB = document.getElementById('south-bg-b');
+
+  if (imgA && imgB) {
+    const nextLayerName = southActiveLayer === 'a' ? 'b' : 'a';
+    const nextEl = nextLayerName === 'a' ? imgA : imgB;
+    const prevEl = nextLayerName === 'a' ? imgB : imgA;
+
+    const applyCrossfade = () => {
+      if (reqId !== southRenderSeq) return;
+      nextEl.src = url;
+      nextEl.classList.remove('opacity-0');
+      nextEl.classList.add('opacity-80');
+      prevEl.classList.remove('opacity-80');
+      prevEl.classList.add('opacity-0');
+      southActiveLayer = nextLayerName;
+    };
+
+    const preloader = new Image();
+    preloader.onload = applyCrossfade;
+    preloader.onerror = applyCrossfade;
+    preloader.src = url;
+    if (preloader.complete) applyCrossfade();
+  }
+
+  // 更新右上角南區底圖出處角標
+  const creditPill = document.getElementById('south-credit-pill');
+  const creditPlate = document.getElementById('south-credit-plate');
+  const creditModel = document.getElementById('south-credit-model');
+  if (creditPill && plate) {
+    creditPlate.textContent = plate;
+    creditModel.textContent = model ? `· ${model}` : '';
+    creditPill.onclick = () => quickSelectPlate(plate);
+    creditPill.classList.remove('hidden');
+  }
+
+  if (updateCounter) {
+    updateSouthControlsUI();
+  }
+}
+
+function updateSouthControlsUI() {
+  const dotsWrap = document.getElementById('south-dots');
+  const counterWrap = document.getElementById('south-counter-wrap');
+  const counterEl = document.getElementById('south-slide-counter');
+
+  if (counterWrap && counterEl) {
+    if (southSlides.length > 1) {
+      counterWrap.classList.remove('hidden');
+      counterWrap.classList.add('flex');
+      counterEl.textContent = `${String(southSlideIndex + 1).padStart(2, '0')} / ${String(southSlides.length).padStart(2, '0')}`;
+    } else {
+      counterWrap.classList.add('hidden');
+      counterWrap.classList.remove('flex');
+    }
+  }
+
+  if (dotsWrap) {
+    dotsWrap.innerHTML = '';
+    if (southSlides.length > 1) {
+      southSlides.forEach((slide, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `切換南區背景至 ${slide.plate}`);
+        dot.className = i === southSlideIndex
+          ? 'h-[3px] w-7 rounded-full bg-white transition-all duration-300 cursor-pointer'
+          : 'h-[3px] w-2 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 cursor-pointer';
+        dot.onclick = () => {
+          southHoverPaused = false;
+          renderSouthSlide(i);
+          resetSouthAutoPlay();
+        };
+        dotsWrap.appendChild(dot);
+      });
+    }
+  }
+}
+
+function renderSouthSlide(idx) {
+  if (!southSlides.length) return;
+  southSlideIndex = ((idx % southSlides.length) + southSlides.length) % southSlides.length;
+  const slide = southSlides[southSlideIndex];
+  crossfadeSouthBackdrop(slide.url, slide.plate, slide.model, true);
+
+  // 預載下一張南區底圖
+  if (southSlides.length > 1) {
+    const nextSlide = southSlides[(southSlideIndex + 1) % southSlides.length];
+    if (nextSlide && nextSlide.url) {
+      const upcoming = new Image();
+      upcoming.src = nextSlide.url;
+    }
+  }
+}
+
+function isSouthSectionInView() {
+  const el = document.getElementById('home-grid-section');
+  if (!el) return false;
+  const rect = el.getBoundingClientRect();
+  return rect.top < window.innerHeight + 120 && rect.bottom > -120;
+}
+
+function resetSouthAutoPlay() {
+  if (southSlideTimer) clearInterval(southSlideTimer);
+  if (southSlides.length > 1) {
+    southSlideTimer = setInterval(() => {
+      const isHomeVisible = !searchContainer.classList.contains('hidden');
+      if (!document.hidden && isHomeVisible && !southHoverPaused && isSouthSectionInView()) {
+        renderSouthSlide(southSlideIndex + 1);
+      }
+    }, 6200);
+  }
+}
+
+// 桌機卡片懸停：即時把南區底圖切換成該車主的愛車實拍（優先挑相簿內不同角度照）
+function previewSouthForPlate(plate) {
+  const meta = southPlateMetaMap.get(plate);
+  if (!meta) return;
+  if (southHoverRestoreTimer) clearTimeout(southHoverRestoreTimer);
+  southHoverPaused = true;
+
+  // 若有相簿照片且與卡片封面不同，優先用相簿照製造豐富層次；否則用封面照
+  const altPhotos = meta.albumPhotos.filter(u => u && u !== meta.cover);
+  const chosenUrl = altPhotos.length > 0
+    ? altPhotos[Math.floor(Math.random() * altPhotos.length)]
+    : (meta.albumPhotos[0] || meta.cover);
+
+  if (chosenUrl) {
+    crossfadeSouthBackdrop(chosenUrl, meta.plate, meta.model, false);
+  }
+}
+
+function resumeSouthAfterHover() {
+  if (southHoverRestoreTimer) clearTimeout(southHoverRestoreTimer);
+  southHoverRestoreTimer = setTimeout(() => {
+    southHoverPaused = false;
+    resetSouthAutoPlay();
+  }, 450);
+}
+
+// 非同步輕量讀取最新車主 profiles/<車牌>.json 的相簿照片，擴充南區隨機輪播池
+async function enrichSouthSlidesFromProfiles(cars) {
+  const targetCars = cars.slice(0, 8);
+  const pool = [];
+  const seenUrls = new Set();
+
+  const pushSlide = (url, plate, model) => {
+    if (!url || seenUrls.has(url)) return;
+    seenUrls.add(url);
+    pool.push({ url, plate, model });
+  };
+
+  // 先從各車主的雲端 profile.json 收集真實相簿照片
+  const results = await Promise.allSettled(
+    targetCars.map(async (car) => {
+      const cleanPlate = normalizePlate(car.plate);
+      const res = await fetch(`${S3_DOMAIN}/profiles/${cleanPlate}.json?t=${Date.now()}`);
+      if (!res.ok) return null;
+      const profile = await res.json();
+      return { cleanPlate, car, profile };
+    })
+  );
+
+  results.forEach(r => {
+    if (r.status !== 'fulfilled' || !r.value) return;
+    const { cleanPlate, car, profile } = r.value;
+    const model = profile.car_model || car.name || '';
+    const meta = southPlateMetaMap.get(cleanPlate) || { plate: cleanPlate, model, cover: resolveS3Url(car.cover), albumPhotos: [] };
+    meta.model = model;
+
+    // 收集車主相簿內的照片（每台車最多抽 4 張，確保多位車主輪流曝光）
+    const albums = Array.isArray(profile.albums) ? profile.albums : [];
+    const collectedForCar = [];
+    albums.forEach(alb => {
+      const photos = Array.isArray(alb.photos) ? alb.photos : [];
+      photos.forEach(p => {
+        const full = resolveS3Url(p, cleanPlate);
+        if (full && !collectedForCar.includes(full)) collectedForCar.push(full);
+      });
+    });
+
+    // 若 events.json 中也有標記該車牌的官方照，順便納入該車的氛圍池
+    if (eventsCache.length > 0) {
+      eventsCache.forEach(ev => {
+        normalizeEventPhotos(ev.photos)
+          .filter(p => p.plate === cleanPlate)
+          .forEach(p => {
+            const full = resolveS3Url(p.url);
+            if (full && !collectedForCar.includes(full)) collectedForCar.push(full);
+          });
+      });
+    }
+
+    meta.albumPhotos = collectedForCar;
+    southPlateMetaMap.set(cleanPlate, meta);
+
+    // 將此車抽樣照片放入南區隨機池（優先選跟卡片封面不同張的照片，再補封面）
+    const nonCover = collectedForCar.filter(u => u !== meta.cover);
+    shuffleArray(nonCover).slice(0, 3).forEach(u => pushSlide(u, cleanPlate, model));
+    if (meta.cover) pushSlide(meta.cover, cleanPlate, model);
+  });
+
+  // 補入其餘尚未進池的 cars.json 封面
+  targetCars.forEach(car => {
+    const cleanPlate = normalizePlate(car.plate);
+    const coverUrl = resolveS3Url(car.cover);
+    if (coverUrl) pushSlide(coverUrl, cleanPlate, car.name || '');
+  });
+
+  if (pool.length > 0) {
+    // 隨機打亂並限制上限 10 張，兼顧新鮮感與低流量
+    const randomized = shuffleArray(pool).slice(0, 10);
+    // 保留目前正在顯示的第一張在最前頭（避免剛打開畫面突然跳閃）
+    const currentUrl = southSlides[southSlideIndex]?.url;
+    if (currentUrl) {
+      const matchIdx = randomized.findIndex(s => s.url === currentUrl);
+      if (matchIdx > 0) {
+        const [cur] = randomized.splice(matchIdx, 1);
+        randomized.unshift(cur);
+      }
+    }
+    southSlides = randomized;
+    southSlideIndex = 0;
+    updateSouthControlsUI();
+    resetSouthAutoPlay();
+  }
+}
+
 async function loadHomeGrid() {
   const gridContainer = document.getElementById('car-grid');
   const quickRow = document.getElementById('quick-plates-row');
@@ -1335,25 +1659,54 @@ async function loadHomeGrid() {
       }).join('');
     }
 
+    // 初始化南區即時背景與車牌索引 Map
+    southPlateMetaMap.clear();
+    const initialSouthPool = [];
+    cars.forEach(car => {
+      const cleanCarPlate = normalizePlate(car.plate);
+      const coverUrl = resolveS3Url(car.cover);
+      southPlateMetaMap.set(cleanCarPlate, {
+        plate: cleanCarPlate,
+        model: car.name || '',
+        cover: coverUrl,
+        albumPhotos: coverUrl ? [coverUrl] : []
+      });
+      if (coverUrl) {
+        initialSouthPool.push({ url: coverUrl, plate: cleanCarPlate, model: car.name || '' });
+      }
+    });
+
+    if (initialSouthPool.length > 0) {
+      southSlides = shuffleArray(initialSouthPool);
+      renderSouthSlide(0);
+      resetSouthAutoPlay();
+    }
+
     gridContainer.innerHTML = '';
     cars.forEach((car, idx) => {
       const coverUrl = resolveS3Url(car.cover);
       const cleanCarPlate = normalizePlate(car.plate);
       const spanClass = idx === 0 && cars.length >= 3 ? 'col-span-2 aspect-[16/10] sm:col-span-2 sm:aspect-auto sm:row-span-2' : 'aspect-[4/5]';
-      const card = `
-        <div onclick="quickSelectPlate('${cleanCarPlate}')" class="group relative ${spanClass} rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0b0d11] border border-white/10 hover:border-white/30 cursor-pointer transition-all duration-300">
-          <img src="${coverUrl}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" onerror="this.src='https://placehold.co/600x750/0b0d11/ffffff?text=${cleanCarPlate}'">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-          <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
-            <div class="liquid-glass-dark rounded-full px-3 py-1.5 inline-flex items-center gap-2 max-w-full">
-              <span class="font-hud font-bold text-xs sm:text-sm tracking-[0.12em] text-white truncate">${cleanCarPlate}</span>
-              ${car.name ? `<span class="hidden sm:inline text-[11px] text-white/55 truncate">${car.name}</span>` : ''}
-            </div>
+      const cardEl = document.createElement('div');
+      cardEl.className = `group relative ${spanClass} rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0b0d11]/90 border border-white/15 hover:border-white/40 cursor-pointer transition-all duration-300 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)]`;
+      cardEl.innerHTML = `
+        <img src="${coverUrl}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" onerror="this.src='https://placehold.co/600x750/0b0d11/ffffff?text=${cleanCarPlate}'">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+          <div class="liquid-glass-dark rounded-full px-3 py-1.5 inline-flex items-center gap-2 max-w-full">
+            <span class="font-hud font-bold text-xs sm:text-sm tracking-[0.12em] text-white truncate">${cleanCarPlate}</span>
+            ${car.name ? `<span class="hidden sm:inline text-[11px] text-white/60 truncate">${car.name}</span>` : ''}
           </div>
         </div>
       `;
-      gridContainer.insertAdjacentHTML('beforeend', card);
+      cardEl.addEventListener('click', () => quickSelectPlate(cleanCarPlate));
+      cardEl.addEventListener('mouseenter', () => previewSouthForPlate(cleanCarPlate));
+      cardEl.addEventListener('mouseleave', resumeSouthAfterHover);
+      gridContainer.appendChild(cardEl);
     });
+
+    // 背景非同步擴充車主相簿實拍至南區隨機輪播池
+    enrichSouthSlidesFromProfiles(cars);
   } catch {
     gridContainer.innerHTML = `<div class="col-span-full py-12 text-center text-white/35 text-xs font-hud">暫無精選車主資料</div>`;
   }
@@ -1380,6 +1733,7 @@ function hideError() {
 
 function resetToSearch(updateUrl = true) {
   lastOpenedEventId = null;
+  southHoverPaused = false;
   gallerySection.classList.add('hidden');
   eventSection.classList.add('hidden');
   searchContainer.classList.remove('hidden');
@@ -1653,23 +2007,9 @@ function renderAlbums(officialAlbums, ownAlbums, plate) {
     if (!isOfficial) {
       const delBtn = circleDiv.querySelector('.delete-album-btn');
       if (delBtn) {
-        delBtn.addEventListener('click', async (e) => {
+        delBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const pin = prompt(`即將刪除相簿「${album.title}」。\n請輸入車主管理密碼 (PIN)：`);
-          if (!pin) return;
-          try {
-            const res = await fetch('/api/delete-album', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ plate, owner_pin: pin, albumIndex: entry.ownIndex })
-            });
-            const result = await res.json();
-            if (!res.ok) throw new Error(result.error);
-            alertBox('相簿已刪除');
-            loadAndShowVault(plate, false, !!lastOpenedEventId);
-          } catch (err) {
-            alertBox(`刪除失敗：${err.message}`);
-          }
+          openDeleteAlbumModal(plate, entry.ownIndex, album.title);
         });
       }
     }
@@ -1826,7 +2166,7 @@ lbSwipeArea.addEventListener('touchend', e => {
 }, { passive: true });
 
 // ========================
-// 6. 車主名片建檔 & UGC 上傳
+// 6. 車主名片建檔 & UGC 上傳 & 刪除相簿
 // ========================
 const bPlate = document.getElementById('builder-plate');
 const bModel = document.getElementById('builder-model');
@@ -2068,6 +2408,54 @@ document.getElementById('ugc-form').addEventListener('submit', async (e) => {
   } finally {
     btn.textContent = '上傳並建立相簿';
     btn.disabled = false;
+  }
+});
+
+// 刪除個人相簿自訂 Modal
+function openDeleteAlbumModal(plate, albumIndex, title) {
+  pendingDeleteAlbum = { plate, albumIndex, title };
+  document.getElementById('delete-album-desc').textContent = `即將刪除「${title}」，請輸入車主管理密碼 (PIN) 驗證。`;
+  document.getElementById('delete-album-pin').value = '';
+  deleteAlbumModal.classList.remove('hidden');
+}
+
+function closeDeleteAlbumModal() {
+  pendingDeleteAlbum = null;
+  deleteAlbumModal.classList.add('hidden');
+}
+
+document.getElementById('delete-album-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!pendingDeleteAlbum) return;
+  const pin = document.getElementById('delete-album-pin').value.trim();
+  if (!pin) return;
+
+  const btn = document.getElementById('delete-album-submit-btn');
+  btn.disabled = true;
+  btn.textContent = '刪除中...';
+
+  try {
+    const res = await fetch('/api/delete-album', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        plate: pendingDeleteAlbum.plate,
+        owner_pin: pin,
+        albumIndex: pendingDeleteAlbum.albumIndex
+      })
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.error || '密碼錯誤或刪除失敗');
+
+    const targetPlate = pendingDeleteAlbum.plate;
+    closeDeleteAlbumModal();
+    alertBox('相簿已刪除');
+    loadAndShowVault(targetPlate, false, !!lastOpenedEventId);
+  } catch (err) {
+    alertBox(`刪除失敗：${err.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '確認刪除';
   }
 });
 
