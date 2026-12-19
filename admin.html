@@ -2,464 +2,844 @@
 <html lang="zh-TW" class="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THECARFOLIO // COMMAND CENTER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>THECARFOLIO — Admin Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
   darkMode: 'class',
   theme: {
     extend: {
-      colors: {
-        darkbg: '#06070b',
-        panelbg: '#0f1117',
-        panelborder: '#1f2430'
+      fontFamily: {
+        display: ['Syne', 'Noto Sans TC', 'sans-serif'],
+        hud: ['Space Grotesk', 'Noto Sans TC', 'sans-serif'],
+        sans: ['Noto Sans TC', 'Space Grotesk', 'system-ui', 'sans-serif']
       }
     }
   }
 }
 </script>
 <style>
-  body {
-    background-color: #06070b;
-    color: #e5e7eb;
-    overflow-x: hidden;
+  :root {
+    --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.07) 100%);
+    --glass-dark: linear-gradient(135deg, rgba(16, 18, 24, 0.82) 0%, rgba(8, 10, 14, 0.72) 100%);
+  }
+  html, body {
+    background-color: #050608;
+    color: #f5f7fa;
+    -webkit-font-smoothing: antialiased;
   }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  
-  /* 科幻掃描線效果 */
-  .scanline {
-    width: 100%;
-    height: 100px;
-    background: linear-gradient(0deg, rgba(6,182,212,0) 0%, rgba(6,182,212,0.1) 50%, rgba(6,182,212,0) 100%);
-    opacity: 0.1;
-    position: absolute;
-    bottom: 100%;
-    animation: scanline 8s linear infinite;
-    pointer-events: none;
-    z-index: 50;
+  .liquid-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 20px 50px -18px rgba(0, 0, 0, 0.85);
   }
-  @keyframes scanline {
-    0% { bottom: 100%; }
-    100% { bottom: -100px; }
+  .liquid-glass-dark {
+    background: var(--glass-dark);
+    backdrop-filter: blur(28px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 20px 50px -18px rgba(0, 0, 0, 0.9);
   }
-
-  /* 網格背景 */
-  .grid-bg {
-    background-image: 
-      linear-gradient(rgba(31, 36, 48, 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(31, 36, 48, 0.3) 1px, transparent 1px);
-    background-size: 30px 30px;
+  .liquid-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.2s ease;
   }
-
-  .glass-panel {
-    background: rgba(15, 17, 23, 0.85);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(31, 36, 48, 0.8);
+  .liquid-pill:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.25);
   }
-
-  .nav-item.active {
-    background: rgba(6, 182, 212, 0.1);
-    border-right: 3px solid #06b6d4;
-    color: #06b6d4;
-  }
-  
-  .fade-out {
-    animation: fadeOut 0.4s forwards;
-  }
-  @keyframes fadeOut {
-    to { opacity: 0; transform: scale(0.95); }
+  .nav-btn.active {
+    background: #ffffff;
+    color: #050608;
+    font-weight: 700;
   }
 </style>
 </head>
-<body class="min-h-screen flex font-mono selection:bg-cyan-500 selection:text-black">
+<body class="min-h-screen bg-[#050608] text-[#f5f7fa] font-sans selection:bg-white selection:text-black">
 
-<!-- 安全防護罩 (Auth Gate) -->
-<div id="auth-gate" class="fixed inset-0 z-[100] bg-[#06070b] flex flex-col items-center justify-center grid-bg">
-  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#06070b]/80 to-[#06070b] pointer-events-none"></div>
-  <div class="relative z-10 w-full max-w-sm glass-panel p-8 rounded-2xl shadow-[0_0_80px_rgba(6,182,212,0.15)] text-center border border-cyan-500/20">
-    <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto mb-6 shadow-inner shadow-cyan-500/20">
-      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path></svg>
-    </div>
-    <h2 class="text-xl font-bold text-white tracking-widest mb-1">SYSTEM LOCKED</h2>
-    <p class="text-xs text-gray-500 mb-6 uppercase tracking-widest">Awaiting Authorization</p>
-    
-    <div class="space-y-4 text-left">
-      <div>
-        <label class="block text-[10px] text-gray-400 uppercase tracking-widest mb-2">Admin Token (測試請輸入 admin)</label>
-        <input type="password" id="auth-token" class="w-full bg-black border border-gray-800 rounded-xl px-4 py-3 text-cyan-300 focus:outline-none focus:border-cyan-500 text-center tracking-widest shadow-inner transition" placeholder="••••••••">
-      </div>
-      <button onclick="unlockSystem()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-3 rounded-xl transition shadow-[0_0_20px_rgba(6,182,212,0.4)] flex items-center justify-center space-x-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
-        <span>DECRYPT & ENTER</span>
+<!-- 伺服器端金鑰驗證閘門 -->
+<div id="auth-gate" class="fixed inset-0 z-50 bg-[#050608] flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_55%)] pointer-events-none"></div>
+  <div class="relative z-10 w-full max-w-sm liquid-glass-dark rounded-3xl p-7 text-center">
+    <div class="w-12 h-12 rounded-full bg-white text-black font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-4 shadow-xl">C</div>
+    <p class="text-[10px] font-hud tracking-[0.26em] text-white/45 uppercase mb-1">THECARFOLIO COMMAND</p>
+    <h1 class="text-xl font-bold text-white mb-1.5">管理總控台驗證</h1>
+    <p class="text-xs text-white/50 mb-6">請輸入 Vercel 設定的 <span class="font-hud text-white/75">ADMIN_MASTER_KEY</span></p>
+
+    <form id="login-form" class="space-y-3.5 text-left">
+      <input type="password" id="auth-token" autocomplete="current-password" required placeholder="輸入管理員金鑰" class="w-full bg-white/[0.05] border border-white/15 rounded-2xl px-4 py-3 text-center text-white font-hud tracking-widest text-sm focus:outline-none focus:border-white/50 transition">
+      <button type="submit" id="login-btn" class="w-full bg-white hover:bg-white/90 text-black font-bold text-xs tracking-wider py-3.5 rounded-2xl transition cursor-pointer">
+        解鎖進入總控台
       </button>
-    </div>
+    </form>
+    <p id="login-error" class="hidden text-xs text-red-400 mt-3"></p>
+    <a href="/" class="inline-block mt-5 text-[11px] text-white/40 hover:text-white transition">← 返回前台首頁</a>
   </div>
 </div>
 
-<!-- 系統佈局 -->
-<div id="admin-layout" class="w-full h-screen flex hidden relative overflow-hidden">
-  <div class="scanline"></div>
-  
-  <!-- 左側導覽列 -->
-  <aside class="w-64 h-full glass-panel border-r border-panelborder flex flex-col justify-between relative z-20">
+<!-- 主控台介面 -->
+<div id="admin-layout" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+  <!-- 桌機左側導覽列 -->
+  <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:justify-between border-r border-white/[0.08] bg-[#07080c] p-5 sticky top-0 h-screen flex-shrink-0">
     <div>
-      <div class="h-20 flex items-center px-6 border-b border-panelborder">
-        <div class="flex flex-col">
-          <span class="text-sm font-bold text-white tracking-widest">THECARFOLIO</span>
-          <span class="text-[9px] text-cyan-400 uppercase tracking-[0.2em] flex items-center space-x-1.5 mt-0.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-            <span>Command Center</span>
-          </span>
+      <div class="flex items-center gap-2.5 px-2 pb-6 border-b border-white/[0.08]">
+        <span class="w-8 h-8 rounded-full bg-white text-black font-display font-extrabold text-xs flex items-center justify-center">C</span>
+        <div>
+          <div class="font-display font-bold text-xs tracking-[0.18em] text-white">THECARFOLIO</div>
+          <div class="text-[10px] font-hud text-white/40 tracking-widest uppercase">ADMIN CENTER</div>
         </div>
       </div>
-      
-      <nav class="mt-6 flex flex-col space-y-1">
-        <button onclick="switchTab('moderation')" id="nav-moderation" class="nav-item active w-full text-left px-6 py-3.5 text-sm text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/5 transition flex items-center space-x-3">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-          <span class="tracking-wider">UGC 審核管制區</span>
-          <span id="pending-badge" class="ml-auto bg-cyan-500 text-black text-[10px] font-bold px-2 py-0.5 rounded-full">3</span>
+
+      <nav class="mt-5 space-y-1.5">
+        <button type="button" onclick="switchTab('overview')" data-tab="overview" class="nav-btn active w-full text-left px-3.5 py-2.5 rounded-xl text-xs text-white/70 hover:text-white flex items-center justify-between cursor-pointer transition">
+          <span>總覽與 Z4 戰況</span>
+          <span class="text-[10px] font-hud opacity-60">LIVE</span>
         </button>
-        <button onclick="switchTab('fleet')" id="nav-fleet" class="nav-item w-full text-left px-6 py-3.5 text-sm text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/5 transition flex items-center space-x-3">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-          <span class="tracking-wider">車籍產權仲裁</span>
+        <button type="button" onclick="switchTab('fleet')" data-tab="fleet" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs text-white/70 hover:text-white flex items-center justify-between cursor-pointer transition">
+          <span>車主與產權救援</span>
+          <span id="nav-count-fleet" class="text-[10px] font-hud opacity-70">0</span>
         </button>
-        <button onclick="switchTab('telemetry')" id="nav-telemetry" class="nav-item w-full text-left px-6 py-3.5 text-sm text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/5 transition flex items-center space-x-3">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-          <span class="tracking-wider">系統遙測狀態</span>
+        <button type="button" onclick="switchTab('albums')" data-tab="albums" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs text-white/70 hover:text-white flex items-center justify-between cursor-pointer transition">
+          <span>最新相簿巡檢</span>
+          <span id="nav-count-albums" class="text-[10px] font-hud opacity-70">0</span>
+        </button>
+        <button type="button" onclick="switchTab('events')" data-tab="events" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs text-white/70 hover:text-white flex items-center justify-between cursor-pointer transition">
+          <span>車聚活動管理</span>
+          <span id="nav-count-events" class="text-[10px] font-hud opacity-70">0</span>
         </button>
       </nav>
     </div>
-    
-    <div class="p-6 border-t border-panelborder">
-      <button onclick="location.reload()" class="w-full bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-bold py-2.5 rounded-lg transition flex items-center justify-center space-x-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-        <span>LOCK & LOGOUT</span>
+
+    <div class="space-y-2 pt-4 border-t border-white/[0.08]">
+      <a href="/" target="_blank" class="w-full liquid-pill rounded-xl py-2.5 px-3 text-xs text-white/75 hover:text-white flex items-center justify-between">
+        <span>開啟前台首頁</span>
+        <span>↗</span>
+      </a>
+      <button type="button" onclick="logoutAdmin()" class="w-full bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-red-300 rounded-xl py-2.5 text-xs font-medium transition cursor-pointer">
+        登出並鎖定
       </button>
     </div>
   </aside>
 
-  <!-- 右側主要內容區 -->
-  <main class="flex-1 h-full overflow-y-auto bg-[#06070b] relative grid-bg p-8">
-    
-    <!-- Toast 通知容器 -->
-    <div id="toast-container" class="fixed top-8 right-8 z-50 flex flex-col space-y-3 pointer-events-none"></div>
+  <!-- 手機頂部導覽列 -->
+  <header class="lg:hidden sticky top-0 z-30 bg-[#050608]/85 backdrop-blur-2xl border-b border-white/[0.08] px-4 pt-3 pb-2.5">
+    <div class="flex items-center justify-between mb-2.5">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-white text-black font-display font-extrabold text-xs flex items-center justify-center">C</span>
+        <span class="font-display font-bold text-xs tracking-[0.16em] text-white">ADMIN</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="loadDashboard(true)" class="liquid-pill rounded-full px-3 py-1 text-[11px] text-white/80 cursor-pointer">重整</button>
+        <button type="button" onclick="logoutAdmin()" class="liquid-pill rounded-full px-3 py-1 text-[11px] text-red-300 cursor-pointer">登出</button>
+      </div>
+    </div>
+    <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button type="button" onclick="switchTab('overview')" data-tab="overview" class="nav-btn active px-3 py-1.5 rounded-full text-xs text-white/70 flex-shrink-0 cursor-pointer">總覽</button>
+      <button type="button" onclick="switchTab('fleet')" data-tab="fleet" class="nav-btn px-3 py-1.5 rounded-full text-xs text-white/70 flex-shrink-0 cursor-pointer">車主救援</button>
+      <button type="button" onclick="switchTab('albums')" data-tab="albums" class="nav-btn px-3 py-1.5 rounded-full text-xs text-white/70 flex-shrink-0 cursor-pointer">相簿巡檢</button>
+      <button type="button" onclick="switchTab('events')" data-tab="events" class="nav-btn px-3 py-1.5 rounded-full text-xs text-white/70 flex-shrink-0 cursor-pointer">車聚活動</button>
+    </div>
+  </header>
 
-    <!-- 模組一：UGC 審核區 -->
-    <section id="module-moderation" class="block animate-[fadeIn_0.3s_ease]">
-      <div class="flex items-center justify-between mb-8">
-        <div>
-          <h2 class="text-2xl font-bold text-white tracking-widest">UGC 審核管制區 (PENDING QUEUE)</h2>
-          <p class="text-xs text-gray-400 mt-1">來自 S3 `pending/` 的車友上傳相片，審核通過後將寫入正式展間。</p>
+  <!-- 右側內容工作區 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
+
+    <!-- 頂部工具列（桌機） -->
+    <div class="hidden lg:flex items-center justify-between mb-7">
+      <div>
+        <p id="page-eyebrow" class="text-[10px] font-hud tracking-[0.22em] text-white/40 uppercase">LIVE OVERVIEW</p>
+        <h2 id="page-heading" class="text-2xl font-bold text-white tracking-tight mt-0.5">總覽與即時戰況</h2>
+      </div>
+      <button type="button" onclick="loadDashboard(true)" class="liquid-pill rounded-full px-4 py-2 text-xs text-white/85 hover:text-white flex items-center gap-2 cursor-pointer">
+        <svg id="sync-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+        <span>同步最新 S3 資料</span>
+      </button>
+    </div>
+
+    <!-- ==================== 模組 1：總覽與 Z4 戰況 ==================== -->
+    <section id="tab-overview" class="space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="liquid-glass-dark rounded-2xl p-4 sm:p-5">
+          <p class="text-[10px] font-hud tracking-[0.18em] text-white/45 uppercase">建檔車主總數</p>
+          <div id="kpi-profiles" class="text-2xl sm:text-3xl font-hud font-bold text-white mt-2">0</div>
+          <p class="text-[11px] text-white/40 mt-1">AWS S3 profiles/</p>
         </div>
-        <div class="flex space-x-3">
-          <button onclick="simulateBatchApprove()" class="bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-bold px-4 py-2 rounded-lg transition flex items-center space-x-1.5 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            <span>批次全選核准</span>
-          </button>
+        <div class="liquid-glass-dark rounded-2xl p-4 sm:p-5">
+          <p class="text-[10px] font-hud tracking-[0.18em] text-white/45 uppercase">首頁精選曝光</p>
+          <div id="kpi-home-cars" class="text-2xl sm:text-3xl font-hud font-bold text-white mt-2">0</div>
+          <p class="text-[11px] text-white/40 mt-1">cars.json 排序顯示</p>
+        </div>
+        <div class="liquid-glass-dark rounded-2xl p-4 sm:p-5">
+          <p class="text-[10px] font-hud tracking-[0.18em] text-white/45 uppercase">車聚活動場次</p>
+          <div id="kpi-events" class="text-2xl sm:text-3xl font-hud font-bold text-white mt-2">0</div>
+          <p class="text-[11px] text-white/40 mt-1">events.json 歸檔</p>
+        </div>
+        <div class="liquid-glass-dark rounded-2xl p-4 sm:p-5">
+          <p class="text-[10px] font-hud tracking-[0.18em] text-white/45 uppercase">收錄總照片數</p>
+          <div id="kpi-photos" class="text-2xl sm:text-3xl font-hud font-bold text-white mt-2">0</div>
+          <p id="kpi-photos-sub" class="text-[11px] text-white/40 mt-1">活動 0 · 車主 0</p>
         </div>
       </div>
-      
-      <!-- 待審核照片網格 -->
-      <div id="pending-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        <!-- JS 動態生成 -->
+
+      <!-- 2027 Z4 & Z3 大會師即時戰況（直連 /api/z4-meet） -->
+      <div class="liquid-glass rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[10px] font-hud tracking-[0.2em] text-amber-300 uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              <span>2027 BMW Z4 &amp; Z3 ANNUAL MEET</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">2027 大會師即時投票與贊助戰況</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="z4-sync-badge" class="text-[10px] font-hud px-2.5 py-1 rounded-full bg-white/10 text-white/70">讀取中...</span>
+            <a href="/z4.html" target="_blank" class="bg-white text-black text-xs font-bold px-3.5 py-1.5 rounded-full">前往投票頁 ↗</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-3.5">
+            <div class="text-[10px] text-white/45">已登記車輛</div>
+            <div id="z4-cars" class="text-xl font-hud font-bold text-white mt-1">-</div>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-3.5">
+            <div class="text-[10px] text-white/45">預計出席人數</div>
+            <div id="z4-guests" class="text-xl font-hud font-bold text-white mt-1">-</div>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-3.5">
+            <div class="text-[10px] text-white/45">推薦場地筆數</div>
+            <div id="z4-venues" class="text-xl font-hud font-bold text-white mt-1">-</div>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-3.5">
+            <div class="text-[10px] text-white/45">贊助累計意向</div>
+            <div id="z4-sponsor" class="text-xl font-hud font-bold text-amber-300 mt-1">-</div>
+          </div>
+        </div>
       </div>
-      
-      <div id="empty-queue" class="hidden h-64 flex flex-col items-center justify-center border border-dashed border-gray-800 rounded-2xl glass-panel mt-4">
-        <svg class="w-12 h-12 text-gray-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-        <span class="text-sm text-gray-500 tracking-widest">目前沒有待審核的相片</span>
+
+      <!-- 快速操作卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <button type="button" onclick="switchTab('fleet')" class="liquid-glass-dark hover:border-white/25 rounded-2xl p-5 text-left transition cursor-pointer group">
+          <p class="text-[10px] font-hud tracking-widest text-white/40 uppercase">RESCUE &amp; ORDER</p>
+          <h4 class="text-sm font-bold text-white mt-1 group-hover:translate-x-0.5 transition">處理車主忘記 PIN 碼 →</h4>
+          <p class="text-xs text-white/50 mt-1">一鍵重置密碼、置頂精選車或下架假帳號</p>
+        </button>
+        <button type="button" onclick="switchTab('albums')" class="liquid-glass-dark hover:border-white/25 rounded-2xl p-5 text-left transition cursor-pointer group">
+          <p class="text-[10px] font-hud tracking-widest text-white/40 uppercase">POST MODERATION</p>
+          <h4 class="text-sm font-bold text-white mt-1 group-hover:translate-x-0.5 transition">巡檢最新車主相簿 →</h4>
+          <p class="text-xs text-white/50 mt-1">檢視縮圖，發現垃圾照或廣告立即強制下架</p>
+        </button>
+        <button type="button" onclick="switchTab('events')" class="liquid-glass-dark hover:border-white/25 rounded-2xl p-5 text-left transition cursor-pointer group">
+          <p class="text-[10px] font-hud tracking-widest text-white/40 uppercase">EVENT ARCHIVES</p>
+          <h4 class="text-sm font-bold text-white mt-1 group-hover:translate-x-0.5 transition">編輯車聚活動資訊 →</h4>
+          <p class="text-xs text-white/50 mt-1">直接改標題、日期、地點、封面與首頁順序</p>
+        </button>
       </div>
     </section>
 
-    <!-- 模組二：車籍產權仲裁 -->
-    <section id="module-fleet" class="hidden animate-[fadeIn_0.3s_ease]">
-      <div class="flex items-center justify-between mb-8">
-        <div>
-          <h2 class="text-2xl font-bold text-white tracking-widest">車籍產權仲裁 (FLEET REGISTRY)</h2>
-          <p class="text-xs text-gray-400 mt-1">管理所有已註冊的數位車庫。處理車主申訴與解除 LINE 惡意綁定。</p>
+    <!-- ==================== 模組 2：車主與產權救援 ==================== -->
+    <section id="tab-fleet" class="hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="setFleetFilter('all')" data-ff="all" class="ff-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-black cursor-pointer">全部</button>
+          <button type="button" onclick="setFleetFilter('home')" data-ff="home" class="ff-btn px-3 py-1.5 rounded-full text-xs font-medium liquid-pill text-white/75 cursor-pointer">首頁曝光中</button>
+          <button type="button" onclick="setFleetFilter('hidden')" data-ff="hidden" class="ff-btn px-3 py-1.5 rounded-full text-xs font-medium liquid-pill text-white/75 cursor-pointer">未上首頁</button>
         </div>
-        <div class="relative">
-          <input type="text" placeholder="Search Plate..." class="bg-[#0f1117] border border-gray-800 rounded-lg pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:border-cyan-500 transition w-64">
-          <svg class="w-4 h-4 text-gray-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-        </div>
+        <input type="text" id="fleet-search" oninput="renderFleet()" placeholder="搜尋車牌 / 車型 / 暱稱..." class="w-full sm:w-64 bg-white/[0.05] border border-white/15 rounded-full px-4 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/45">
       </div>
-      
-      <div class="glass-panel border border-panelborder rounded-xl overflow-hidden shadow-2xl">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-black/50 border-b border-gray-800/80 text-[10px] text-gray-400 uppercase tracking-widest">
-                <th class="p-4 font-normal">車牌 / 型號</th>
-                <th class="p-4 font-normal">車主資訊</th>
-                <th class="p-4 font-normal">LINE UID (HASH)</th>
-                <th class="p-4 font-normal text-center">相片數</th>
-                <th class="p-4 font-normal text-right">管理操作 (ACTIONS)</th>
-              </tr>
-            </thead>
-            <tbody id="fleet-table-body" class="divide-y divide-gray-800/50 text-sm">
-              <!-- JS 動態生成 -->
-            </tbody>
-          </table>
-        </div>
-      </div>
+
+      <div id="fleet-list" class="space-y-3"></div>
     </section>
 
-    <!-- 模組三：系統遙測狀態 -->
-    <section id="module-telemetry" class="hidden animate-[fadeIn_0.3s_ease]">
-      <div class="mb-8">
-        <h2 class="text-2xl font-bold text-white tracking-widest">系統遙測狀態 (TELEMETRY)</h2>
-        <p class="text-xs text-gray-400 mt-1">雲端伺服器負載狀態與金庫儲存量監控。</p>
+    <!-- ==================== 模組 3：最新相簿事後巡檢 ==================== -->
+    <section id="tab-albums" class="hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-xs text-white/55">顯示所有車主展間內已上架的相簿，點擊縮圖可放大檢查，異常內容可一鍵強制移除。</p>
+        <input type="text" id="album-search" oninput="renderAlbumsFeed()" placeholder="篩選車牌或相簿名稱..." class="w-full sm:w-64 bg-white/[0.05] border border-white/15 rounded-full px-4 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/45">
       </div>
-      
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="glass-panel p-6 rounded-xl border border-panelborder flex flex-col relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-cyan-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-          <span class="text-[10px] text-gray-500 uppercase tracking-widest mb-2">AWS S3 儲存用量</span>
-          <span class="text-3xl font-bold text-white tracking-wider">1.24 <span class="text-sm text-cyan-400">GB</span></span>
-          <div class="mt-4 w-full bg-gray-900 rounded-full h-1.5">
-            <div class="bg-cyan-400 h-1.5 rounded-full" style="width: 25%"></div>
-          </div>
-        </div>
-        <div class="glass-panel p-6 rounded-xl border border-panelborder flex flex-col relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-          <span class="text-[10px] text-gray-500 uppercase tracking-widest mb-2">已建檔數位車庫</span>
-          <span class="text-3xl font-bold text-white tracking-wider">42 <span class="text-sm text-purple-400">VAULTS</span></span>
-          <span class="text-[10px] text-gray-500 mt-3 flex items-center"><span class="text-emerald-400 mr-1">+3</span> 本週新增</span>
-        </div>
-        <div class="glass-panel p-6 rounded-xl border border-panelborder flex flex-col relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-          <span class="text-[10px] text-gray-500 uppercase tracking-widest mb-2">雲端閘道狀態</span>
-          <div class="flex items-center space-x-3 mt-1">
-            <span class="relative flex h-4 w-4">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500"></span>
-            </span>
-            <span class="text-lg font-bold text-emerald-400 tracking-widest">ONLINE SECURE</span>
-          </div>
-          <span class="text-[10px] text-gray-500 mt-4">API Latency: 42ms</span>
-        </div>
+
+      <div id="albums-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== 模組 4：車聚活動管理 ==================== -->
+    <section id="tab-events" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <p class="text-xs text-white/55">排在最上方的活動會作為首頁北區主視覺主角；可直接微調標題、地點、封面與順序。</p>
       </div>
+
+      <div id="events-admin-list" class="space-y-3.5"></div>
     </section>
 
   </main>
 </div>
 
+<!-- PIN 碼救援彈窗 -->
+<div id="pin-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-xl hidden flex items-center justify-center p-4">
+  <div class="liquid-glass-dark rounded-3xl max-w-sm w-full p-6 relative">
+    <button type="button" onclick="closePinModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full liquid-pill text-white/70 hover:text-white flex items-center justify-center cursor-pointer">×</button>
+    <p class="text-[10px] font-hud tracking-[0.2em] text-white/45 uppercase mb-1">OWNER PIN RESCUE</p>
+    <h3 class="text-base font-bold text-white">救援管理密碼：<span id="pin-modal-plate" class="font-hud"></span></h3>
+    <p class="text-xs text-white/55 mt-1.5 mb-4 leading-relaxed">輸入新的臨時密碼交給真實車主，或直接留空按「清除鎖定」讓車主自行重新設定。</p>
+
+    <input type="text" id="pin-modal-input" placeholder="輸入新 PIN 碼（留空＝解除綁定）" class="w-full bg-white/[0.05] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-hud tracking-widest text-white focus:outline-none focus:border-white/50 mb-4">
+
+    <div class="flex gap-2">
+      <button type="button" onclick="submitPinRescue(true)" class="flex-1 liquid-pill text-amber-300 hover:text-amber-200 text-xs font-medium py-2.5 rounded-xl cursor-pointer">清除鎖定</button>
+      <button type="button" onclick="submitPinRescue(false)" class="flex-1 bg-white hover:bg-white/90 text-black text-xs font-bold py-2.5 rounded-xl cursor-pointer">套用新密碼</button>
+    </div>
+  </div>
+</div>
+
+<!-- 編輯車聚活動彈窗 -->
+<div id="event-edit-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-xl hidden flex items-center justify-center p-4 overflow-y-auto">
+  <div class="liquid-glass-dark rounded-3xl max-w-lg w-full p-6 relative my-6">
+    <button type="button" onclick="closeEventEditModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full liquid-pill text-white/70 hover:text-white flex items-center justify-center cursor-pointer">×</button>
+    <p class="text-[10px] font-hud tracking-[0.2em] text-white/45 uppercase mb-1">EDIT EVENT ARCHIVE</p>
+    <h3 class="text-lg font-bold text-white mb-4">編輯車聚活動資訊</h3>
+
+    <form id="event-edit-form" class="space-y-3.5">
+      <input type="hidden" id="edit-ev-id">
+      <div>
+        <label class="block text-[11px] text-white/55 mb-1">活動標題 *</label>
+        <input type="text" id="edit-ev-title" required class="w-full bg-white/[0.05] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white/50">
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[11px] text-white/55 mb-1">活動日期</label>
+          <input type="text" id="edit-ev-date" placeholder="例：2026-04-12" class="w-full bg-white/[0.05] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-hud text-white focus:outline-none focus:border-white/50">
+        </div>
+        <div>
+          <label class="block text-[11px] text-white/55 mb-1">活動地點</label>
+          <input type="text" id="edit-ev-location" placeholder="例：宜蘭 / 佐登妮絲" class="w-full bg-white/[0.05] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white/50">
+        </div>
+      </div>
+      <div>
+        <label class="block text-[11px] text-white/55 mb-1">封面圖片路徑（相對路徑或完整網址）</label>
+        <input type="text" id="edit-ev-cover" class="w-full bg-white/[0.05] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs font-hud text-white focus:outline-none focus:border-white/50">
+      </div>
+      <div>
+        <label class="block text-[11px] text-white/55 mb-1">活動簡介（選填）</label>
+        <textarea id="edit-ev-desc" rows="2" class="w-full bg-white/[0.05] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white/50"></textarea>
+      </div>
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="closeEventEditModal()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs text-white/75 cursor-pointer">取消</button>
+        <button type="submit" id="edit-ev-submit" class="bg-white hover:bg-white/90 text-black font-bold px-5 py-2.5 rounded-xl text-xs cursor-pointer">儲存變更</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 圖片快速預覽燈箱 -->
+<div id="img-preview-modal" onclick="this.classList.add('hidden')" class="fixed inset-0 z-50 bg-black/92 backdrop-blur-xl hidden flex items-center justify-center p-4 cursor-zoom-out">
+  <img id="img-preview-src" src="" class="max-h-[88vh] max-w-full object-contain rounded-xl shadow-2xl">
+</div>
+
+<!-- Toast 容器 -->
+<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+
 <script>
-// ==========================================
-// 系統核心邏輯與驗證
-// ==========================================
-function unlockSystem() {
-  const token = document.getElementById('auth-token').value;
-  if (token === 'admin') { // 測試用，實際將呼叫 API 驗證
-    document.getElementById('auth-gate').style.opacity = '0';
-    document.getElementById('auth-gate').style.transition = 'opacity 0.5s ease';
-    setTimeout(() => {
-      document.getElementById('auth-gate').classList.add('hidden');
-      document.getElementById('admin-layout').classList.remove('hidden');
-      showToast('System Decrypted. Welcome back, Commander.', 'success');
-      renderPendingQueue();
-      renderFleetRegistry();
-    }, 500);
-  } else {
-    document.getElementById('auth-token').classList.add('border-red-500', 'text-red-400');
-    showToast('Access Denied: Invalid Token', 'error');
-    setTimeout(() => {
-      document.getElementById('auth-token').classList.remove('border-red-500', 'text-red-400');
-    }, 1000);
-  }
+const S3_DOMAIN = 'https://thecarfolio-images-2026.s3.ap-northeast-1.amazonaws.com';
+const SESSION_KEY = 'tcf_admin_master_key';
+
+let adminKey = sessionStorage.getItem(SESSION_KEY) || '';
+let dashboardData = { stats: {}, cars: [], profiles: [], albumsFeed: [], events: [] };
+let currentFleetFilter = 'all';
+let rescueTargetPlate = '';
+
+function escHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
-document.getElementById('auth-token').addEventListener('keypress', (e) => {
-  if (e.key === 'Enter') unlockSystem();
+function resolveS3Url(path, plate = '') {
+  if (!path) return '';
+  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) return path;
+  const clean = path.replace(/^\/+/, '');
+  if (!plate || clean.startsWith(`${plate}/`) || clean.startsWith('events/')) {
+    return `${S3_DOMAIN}/${clean}`;
+  }
+  return `${S3_DOMAIN}/${plate}/${clean}`;
+}
+
+async function callAdminApi(action, payload = {}) {
+  const res = await fetch('/api/admin-action', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-admin-key': adminKey
+    },
+    body: JSON.stringify({ action, ...payload })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function showToast(msg, type = 'ok') {
+  const box = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  const tone = type === 'err'
+    ? 'border-red-500/40 text-red-200 bg-red-950/80'
+    : 'border-white/20 text-white bg-black/80';
+  el.className = `backdrop-blur-xl border ${tone} text-xs font-medium px-4 py-2.5 rounded-full shadow-2xl transition-all duration-300 whitespace-nowrap`;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 300);
+  }, 2600);
+}
+
+function openImagePreview(url) {
+  document.getElementById('img-preview-src').src = url;
+  document.getElementById('img-preview-modal').classList.remove('hidden');
+}
+
+// ========================
+// 登入驗證與登出
+// ========================
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const input = document.getElementById('auth-token');
+  const btn = document.getElementById('login-btn');
+  const errEl = document.getElementById('login-error');
+  const candidate = input.value.trim();
+  if (!candidate) return;
+
+  btn.disabled = true;
+  btn.textContent = '驗證伺服器金鑰中...';
+  errEl.classList.add('hidden');
+  adminKey = candidate;
+
+  try {
+    await callAdminApi('verify');
+    sessionStorage.setItem(SESSION_KEY, adminKey);
+    enterAdminApp();
+  } catch (err) {
+    adminKey = '';
+    errEl.textContent = err.message;
+    errEl.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '解鎖進入總控台';
+  }
 });
 
-// ==========================================
-// UI 互動：分頁切換
-// ==========================================
+function logoutAdmin() {
+  sessionStorage.removeItem(SESSION_KEY);
+  adminKey = '';
+  location.reload();
+}
+
+async function enterAdminApp() {
+  document.getElementById('auth-gate').classList.add('hidden');
+  document.getElementById('admin-layout').classList.remove('hidden');
+  await loadDashboard(false);
+  loadZ4Stats();
+}
+
+// 頁面重整自動續接 sessionStorage 金鑰
+window.addEventListener('DOMContentLoaded', async () => {
+  if (adminKey) {
+    try {
+      await callAdminApi('verify');
+      enterAdminApp();
+    } catch {
+      sessionStorage.removeItem(SESSION_KEY);
+      adminKey = '';
+    }
+  }
+});
+
+// ========================
+// 分頁切換
+// ========================
+const TAB_TITLES = {
+  overview: ['LIVE OVERVIEW', '總覽與即時戰況'],
+  fleet: ['FLEET & PIN RESCUE', '車主名片與產權救援'],
+  albums: ['POST MODERATION', '最新車主相簿巡檢'],
+  events: ['EVENT ARCHIVES', '車聚活動管理']
+};
+
 function switchTab(tabId) {
-  // Update Nav
-  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-  document.getElementById(`nav-${tabId}`).classList.add('active');
-  
-  // Update Content
-  document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden'));
-  document.getElementById(`module-${tabId}`).classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabId);
+  });
+  ['overview', 'fleet', 'albums', 'events'].forEach(id => {
+    document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tabId);
+  });
+  const [eyebrow, heading] = TAB_TITLES[tabId] || TAB_TITLES.overview;
+  document.getElementById('page-eyebrow').textContent = eyebrow;
+  document.getElementById('page-heading').textContent = heading;
 }
 
-// ==========================================
-// 系統通知 (Toast) 系統
-// ==========================================
-function showToast(message, type = 'success') {
-  const container = document.getElementById('toast-container');
-  const toast = document.createElement('div');
-  const bgColor = type === 'success' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-red-500/10 border-red-500/30 text-red-400';
-  const icon = type === 'success' 
-    ? `<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`
-    : `<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
-  
-  toast.className = `flex items-center p-3 rounded-lg border backdrop-blur-md shadow-xl text-xs font-bold tracking-wider animate-[slideInRight_0.3s_ease] pointer-events-auto ${bgColor}`;
-  toast.innerHTML = `${icon} <span>${message}</span>`;
-  
-  container.appendChild(toast);
-  
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(-10px)';
-    toast.style.transition = 'all 0.3s ease';
-    setTimeout(() => toast.remove(), 300);
-  }, 3000);
+// ========================
+// 載入真實 S3 儀表板資料
+// ========================
+async function loadDashboard(notify = false) {
+  const icon = document.getElementById('sync-icon');
+  if (icon) icon.classList.add('animate-spin');
+
+  try {
+    const data = await callAdminApi('dashboard');
+    dashboardData = data;
+
+    const s = data.stats || {};
+    document.getElementById('kpi-profiles').textContent = s.totalProfiles ?? 0;
+    document.getElementById('kpi-home-cars').textContent = s.totalHomeCars ?? 0;
+    document.getElementById('kpi-events').textContent = s.totalEvents ?? 0;
+    document.getElementById('kpi-photos').textContent = s.totalPhotos ?? 0;
+    document.getElementById('kpi-photos-sub').textContent = `活動 ${s.totalEventPhotos ?? 0} · 車主 ${s.totalOwnerPhotos ?? 0}`;
+
+    document.getElementById('nav-count-fleet').textContent = s.totalProfiles ?? 0;
+    document.getElementById('nav-count-albums').textContent = (data.albumsFeed || []).length;
+    document.getElementById('nav-count-events').textContent = s.totalEvents ?? 0;
+
+    renderFleet();
+    renderAlbumsFeed();
+    renderEventsList();
+
+    if (notify) showToast('已同步最新雲端資料');
+  } catch (err) {
+    showToast(`載入失敗：${err.message}`, 'err');
+  } finally {
+    if (icon) icon.classList.remove('animate-spin');
+  }
 }
 
-// 加入動畫 keyframes 到 body (僅供 toast 用)
-const style = document.createElement('style');
-style.textContent = `
-  @keyframes slideInRight {
-    from { opacity: 0; transform: translateX(50px); }
-    to { opacity: 1; transform: translateX(0); }
+async function loadZ4Stats() {
+  const badge = document.getElementById('z4-sync-badge');
+  try {
+    const res = await fetch(`/api/z4-meet?t=${Date.now()}`);
+    if (!res.ok) throw new Error('offline');
+    const data = await res.json();
+
+    const votes = Array.isArray(data.votes) ? data.votes : [];
+    const venues = Array.isArray(data.venues) ? data.venues : [];
+    const sponsors = Array.isArray(data.sponsors) ? data.sponsors : [];
+
+    const totalCars = data.stats?.totalCars ?? votes.length;
+    const totalGuests = data.stats?.totalGuests ?? votes.reduce((s, v) => s + (Number(v.guests || v.Guests) || 1), 0);
+    const totalSponsor = data.stats?.totalSponsorAmount ?? sponsors.reduce((s, sp) => s + (Number(sp.amount || sp.Amount) || 0), 0);
+
+    document.getElementById('z4-cars').textContent = `${totalCars} 台`;
+    document.getElementById('z4-guests').textContent = `${totalGuests} 人`;
+    document.getElementById('z4-venues').textContent = `${venues.length} 筆`;
+    document.getElementById('z4-sponsor').textContent = `NT$ ${Number(totalSponsor).toLocaleString()}`;
+    badge.textContent = 'AIRTABLE LIVE';
+    badge.className = 'text-[10px] font-hud px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300';
+  } catch {
+    badge.textContent = '暫無連線';
   }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-`;
-document.head.appendChild(style);
+}
 
+// ========================
+// 模組 2：車主名片與產權救援
+// ========================
+function setFleetFilter(mode) {
+  currentFleetFilter = mode;
+  document.querySelectorAll('.ff-btn').forEach(btn => {
+    const active = btn.dataset.ff === mode;
+    btn.className = active
+      ? 'ff-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-black cursor-pointer'
+      : 'ff-btn px-3 py-1.5 rounded-full text-xs font-medium liquid-pill text-white/75 cursor-pointer';
+  });
+  renderFleet();
+}
 
-// ==========================================
-// 模組一：UGC 待審核管理邏輯 (Mock Data)
-// ==========================================
-let pendingMocks = [
-  { id: 'img_001', plate: 'BHS0759', album: '2026 跑山日常', url: 'https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=400&q=80', time: '10 mins ago' },
-  { id: 'img_002', plate: 'GT3RS', album: '麗寶賽道日', url: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=400&q=80', time: '1 hour ago' },
-  { id: 'img_003', plate: 'TEST001', album: '隨手拍', url: 'https://images.unsplash.com/photo-1607853585997-e354a973d42e?auto=format&fit=crop&w=400&q=80', time: '3 hours ago' }
-];
+function renderFleet() {
+  const wrap = document.getElementById('fleet-list');
+  const q = (document.getElementById('fleet-search').value || '').trim().toLowerCase();
+  const list = (dashboardData.profiles || []).filter(p => {
+    if (currentFleetFilter === 'home' && !p.onHome) return false;
+    if (currentFleetFilter === 'hidden' && p.onHome) return false;
+    if (!q) return true;
+    return (
+      p.plate.toLowerCase().includes(q) ||
+      (p.car_model || '').toLowerCase().includes(q) ||
+      (p.owner_name || '').toLowerCase().includes(q) ||
+      (p.location || '').toLowerCase().includes(q)
+    );
+  });
 
-function renderPendingQueue() {
-  const grid = document.getElementById('pending-grid');
-  const emptyState = document.getElementById('empty-queue');
-  const badge = document.getElementById('pending-badge');
-  
-  grid.innerHTML = '';
-  badge.textContent = pendingMocks.length;
-  
-  if (pendingMocks.length === 0) {
-    grid.classList.add('hidden');
-    emptyState.classList.remove('hidden');
-    badge.classList.add('hidden');
+  if (!list.length) {
+    wrap.innerHTML = `<div class="liquid-glass-dark rounded-2xl p-10 text-center text-xs text-white/45">沒有符合條件的車主資料</div>`;
     return;
   }
-  
-  grid.classList.remove('hidden');
-  emptyState.classList.add('hidden');
-  badge.classList.remove('hidden');
 
-  pendingMocks.forEach(item => {
-    const card = document.createElement('div');
-    card.id = `card-${item.id}`;
-    card.className = "glass-panel border border-panelborder rounded-xl overflow-hidden flex flex-col shadow-lg transition-all duration-300";
-    card.innerHTML = `
-      <div class="h-48 relative group">
-        <img src="${item.url}" class="w-full h-full object-cover">
-        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition space-x-3">
-          <button onclick="window.open('${item.url}', '_blank')" class="bg-gray-800 text-white p-2 rounded-full hover:bg-cyan-500 hover:text-black transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
-          </button>
+  wrap.innerHTML = list.map(p => {
+    const thumb = resolveS3Url(p.bestCover || p.avatar, p.plate) || `https://placehold.co/160x160/0b0d11/ffffff?text=${encodeURIComponent(p.plate)}`;
+    const homeTag = p.onHome
+      ? `<span class="text-[10px] font-hud bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full">首頁 #${p.homeIndex + 1}</span>`
+      : `<span class="text-[10px] font-hud bg-white/[0.06] text-white/45 px-2 py-0.5 rounded-full">未上首頁</span>`;
+    const pinTag = p.hasPin
+      ? `<span class="text-[10px] font-hud bg-white/[0.08] text-white/75 px-2 py-0.5 rounded-full">已設 PIN</span>`
+      : `<span class="text-[10px] font-hud bg-amber-500/15 text-amber-300 px-2 py-0.5 rounded-full">未鎖定</span>`;
+
+    return `
+      <div class="liquid-glass-dark rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <img src="${escHtml(thumb)}" onclick="openImagePreview('${escHtml(thumb)}')" class="w-14 h-14 rounded-xl object-cover bg-black border border-white/10 flex-shrink-0 cursor-zoom-in" onerror="this.src='https://placehold.co/120x120/0b0d11/ffffff?text=CAR'">
+          <div class="min-w-0">
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span class="font-hud font-bold text-sm tracking-wider text-white">${escHtml(p.plate)}</span>
+              ${homeTag}
+              ${pinTag}
+            </div>
+            <div class="text-xs text-white/75 truncate mt-0.5">${escHtml(p.car_model || p.name || '未填寫車型')}</div>
+            <div class="text-[11px] text-white/45 truncate mt-0.5">
+              ${escHtml([p.owner_name, p.location, p.ig_handle ? '@' + p.ig_handle : '', `${p.albumCount} 相簿 / ${p.photoCount} 張`].filter(Boolean).join(' · '))}
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="p-4 flex flex-col flex-1">
-        <div class="flex justify-between items-start mb-2">
-          <span class="text-sm font-bold text-white tracking-widest">${item.plate}</span>
-          <span class="text-[9px] text-gray-500">${item.time}</span>
-        </div>
-        <span class="text-xs text-cyan-400 mb-4 truncate block flex-1">📂 ${item.album}</span>
-        <div class="grid grid-cols-2 gap-2 mt-auto">
-          <button onclick="handleUgcAction('${item.id}', 'reject')" class="bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white border border-red-500/30 text-xs font-bold py-2 rounded-lg transition flex justify-center items-center">
-            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>駁回
-          </button>
-          <button onclick="handleUgcAction('${item.id}', 'approve')" class="bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-black border border-emerald-500/30 text-xs font-bold py-2 rounded-lg transition flex justify-center items-center">
-            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>核准
-          </button>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:justify-end flex-shrink-0">
+          <button type="button" onclick="pinToHome('${escHtml(p.plate)}')" class="liquid-pill px-3 py-1.5 rounded-xl text-[11px] text-white/85 hover:text-white cursor-pointer">置頂首頁</button>
+          ${p.onHome ? `<button type="button" onclick="hideFromHome('${escHtml(p.plate)}')" class="liquid-pill px-3 py-1.5 rounded-xl text-[11px] text-white/65 hover:text-white cursor-pointer">移出首頁</button>` : ''}
+          <button type="button" onclick="openPinModal('${escHtml(p.plate)}')" class="liquid-pill px-3 py-1.5 rounded-xl text-[11px] text-amber-300 hover:text-amber-200 cursor-pointer">救援 PIN</button>
+          <a href="/?plate=${encodeURIComponent(p.plate)}" target="_blank" class="liquid-pill px-3 py-1.5 rounded-xl text-[11px] text-white/85 hover:text-white">展間 ↗</a>
+          <button type="button" onclick="deleteProfile('${escHtml(p.plate)}')" class="bg-red-500/10 hover:bg-red-500/25 border border-red-500/25 px-3 py-1.5 rounded-xl text-[11px] text-red-300 cursor-pointer transition">刪除</button>
         </div>
       </div>
     `;
-    grid.appendChild(card);
+  }).join('');
+}
+
+async function pinToHome(plate) {
+  try {
+    const res = await callAdminApi('pin_to_home', { plate });
+    showToast(res.message);
+    await loadDashboard(false);
+  } catch (err) {
+    showToast(err.message, 'err');
+  }
+}
+
+async function hideFromHome(plate) {
+  try {
+    const res = await callAdminApi('hide_from_home', { plate });
+    showToast(res.message);
+    await loadDashboard(false);
+  } catch (err) {
+    showToast(err.message, 'err');
+  }
+}
+
+async function deleteProfile(plate) {
+  if (!confirm(`確定要徹底刪除車牌「${plate}」的車籍檔案並從首頁移除嗎？此操作無法復原。`)) return;
+  try {
+    const res = await callAdminApi('delete_profile', { plate });
+    showToast(res.message);
+    await loadDashboard(false);
+  } catch (err) {
+    showToast(err.message, 'err');
+  }
+}
+
+function openPinModal(plate) {
+  rescueTargetPlate = plate;
+  document.getElementById('pin-modal-plate').textContent = plate;
+  document.getElementById('pin-modal-input').value = '';
+  document.getElementById('pin-modal').classList.remove('hidden');
+}
+
+function closePinModal() {
+  document.getElementById('pin-modal').classList.add('hidden');
+}
+
+async function submitPinRescue(clearLock) {
+  const newPin = clearLock ? '' : document.getElementById('pin-modal-input').value.trim();
+  if (!clearLock && !newPin) {
+    showToast('請輸入新的 PIN 碼，或點選「清除鎖定」', 'err');
+    return;
+  }
+  try {
+    const res = await callAdminApi('reset_pin', { plate: rescueTargetPlate, newPin });
+    closePinModal();
+    showToast(res.message);
+    await loadDashboard(false);
+  } catch (err) {
+    showToast(err.message, 'err');
+  }
+}
+
+// ========================
+// 模組 3：最新相簿事後巡檢
+// ========================
+function renderAlbumsFeed() {
+  const grid = document.getElementById('albums-feed-grid');
+  const q = (document.getElementById('album-search').value || '').trim().toLowerCase();
+  const list = (dashboardData.albumsFeed || []).filter(item => {
+    if (!q) return true;
+    return (
+      item.plate.toLowerCase().includes(q) ||
+      (item.title || '').toLowerCase().includes(q) ||
+      (item.owner_name || '').toLowerCase().includes(q)
+    );
   });
-}
 
-function handleUgcAction(id, action) {
-  const card = document.getElementById(`card-${id}`);
-  card.classList.add('fade-out');
-  
-  setTimeout(() => {
-    pendingMocks = pendingMocks.filter(i => i.id !== id);
-    renderPendingQueue();
-    if (action === 'approve') {
-      showToast(`已核准照片寫入公開金庫。`, 'success');
-    } else {
-      showToast(`已駁回並銷毀該照片檔案。`, 'error');
-    }
-  }, 400); // 配合動畫時間
-}
+  if (!list.length) {
+    grid.innerHTML = `<div class="col-span-full liquid-glass-dark rounded-2xl p-10 text-center text-xs text-white/45">目前沒有車主上傳的相簿</div>`;
+    return;
+  }
 
-function simulateBatchApprove() {
-  if (pendingMocks.length === 0) return;
-  pendingMocks = [];
-  document.getElementById('pending-grid').innerHTML = '';
-  renderPendingQueue();
-  showToast('批次核准完成，所有排隊影像已發布至 S3。', 'success');
-}
+  grid.innerHTML = list.map(item => {
+    const thumbs = (item.photos || []).slice(0, 4).map(ph => {
+      const url = resolveS3Url(ph, item.plate);
+      return `<img src="${escHtml(url)}" loading="lazy" onclick="openImagePreview('${escHtml(url)}')" class="aspect-square w-full object-cover rounded-lg bg-black cursor-zoom-in hover:opacity-90 transition" onerror="this.src='https://placehold.co/200x200/0b0d11/ffffff?text=IMG'">`;
+    }).join('');
 
+    return `
+      <div class="liquid-glass-dark rounded-2xl p-4 flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <a href="/?plate=${encodeURIComponent(item.plate)}" target="_blank" class="font-hud font-bold text-sm text-white hover:underline">${escHtml(item.plate)}</a>
+              <span class="text-[10px] font-hud text-white/45">${(item.photos || []).length} 張</span>
+            </div>
+            <div class="text-xs text-white/80 font-medium truncate mt-0.5">${escHtml(item.title)}</div>
+            <div class="text-[11px] text-white/40 truncate">${escHtml([item.car_model, item.owner_name].filter(Boolean).join(' · '))}</div>
+          </div>
+          <button type="button" onclick="forceDeleteAlbum('${escHtml(item.plate)}', ${item.albumIndex}, '${escHtml(item.title)}')" class="bg-red-500/10 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-[11px] font-medium px-3 py-1.5 rounded-xl flex-shrink-0 cursor-pointer transition">
+            強制下架
+          </button>
+        </div>
 
-// ==========================================
-// 模組二：車籍產權仲裁邏輯 (Mock Data)
-// ==========================================
-const fleetMocks = [
-  { plate: 'BHS0759', model: 'BMW M4 COMP', owner: 'Neil', uid: 'U1a2b3c4d...890', photos: 12, status: 'Active' },
-  { plate: 'GT3RS', model: 'PORSCHE 911 GT3 RS', owner: 'Alex', uid: 'U9z8y7x6w...321', photos: 6, status: 'Active' },
-  { plate: 'SUPRA90', model: 'TOYOTA GR SUPRA', owner: 'Ben', uid: 'U4f5g6h7j...654', photos: 2, status: 'Active' },
-  { plate: 'FAKE123', model: 'HONDA CIVIC', owner: 'Unknown', uid: 'Uxxx...xxx', photos: 0, status: 'Flagged' }
-];
-
-function renderFleetRegistry() {
-  const tbody = document.getElementById('fleet-table-body');
-  tbody.innerHTML = '';
-  
-  fleetMocks.forEach((car, index) => {
-    const statusBadge = car.status === 'Active' 
-      ? `<span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded text-[9px] uppercase tracking-widest">VERIFIED</span>`
-      : `<span class="bg-red-500/10 text-red-400 border border-red-500/30 px-2 py-0.5 rounded text-[9px] uppercase tracking-widest">FLAGGED</span>`;
-
-    const row = document.createElement('tr');
-    row.id = `fleet-row-${index}`;
-    row.className = "hover:bg-gray-900/50 transition group";
-    row.innerHTML = `
-      <td class="p-4">
-        <div class="font-bold text-white tracking-widest mb-0.5">${car.plate}</div>
-        <div class="text-[10px] text-gray-500">${car.model}</div>
-      </td>
-      <td class="p-4 text-gray-300">👤 ${car.owner}</td>
-      <td class="p-4 text-gray-500 text-xs font-mono">${car.uid}</td>
-      <td class="p-4 text-center text-cyan-400 font-bold">${car.photos}</td>
-      <td class="p-4 text-right flex justify-end items-center space-x-2">
-        ${statusBadge}
-        <button onclick="resetOwner('${index}', '${car.plate}')" title="解除車主綁定" class="p-2 bg-gray-800 hover:bg-yellow-500/20 hover:text-yellow-400 text-gray-400 rounded-lg transition border border-transparent hover:border-yellow-500/30">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-        </button>
-        <button onclick="window.open('/?plate=${car.plate}', '_blank')" title="前往展間" class="p-2 bg-gray-800 hover:bg-cyan-500 hover:text-black text-gray-400 rounded-lg transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-        </button>
-      </td>
+        <div class="grid grid-cols-4 gap-1.5">
+          ${thumbs || '<div class="col-span-4 py-6 text-center text-[11px] text-white/35">空相簿</div>'}
+        </div>
+      </div>
     `;
-    tbody.appendChild(row);
-  });
+  }).join('');
 }
 
-function resetOwner(index, plate) {
-  const row = document.getElementById(`fleet-row-${index}`);
-  row.querySelector('td:nth-child(2)').innerHTML = '<span class="text-red-400 italic">Unbound</span>';
-  row.querySelector('td:nth-child(3)').innerHTML = '<span class="text-gray-600">---</span>';
-  showToast(`車牌 ${plate} 產權已重置，等待新車主認領。`, 'success');
+async function forceDeleteAlbum(plate, albumIndex, title) {
+  if (!confirm(`確定要強制下架 ${plate} 的相簿「${title}」嗎？`)) return;
+  try {
+    const res = await callAdminApi('delete_album', { plate, albumIndex });
+    showToast(res.message);
+    await loadDashboard(false);
+  } catch (err) {
+    showToast(err.message, 'err');
+  }
+}
+
+// ========================
+// 模組 4：車聚活動管理
+// ========================
+function renderEventsList() {
+  const wrap = document.getElementById('events-admin-list');
+  const events = dashboardData.events || [];
+  if (!events.length) {
+    wrap.innerHTML = `<div class="liquid-glass-dark rounded-2xl p-10 text-center text-xs text-white/45">目前 S3 的 events.json 尚無車聚活動</div>`;
+    return;
+  }
+
+  wrap.innerHTML = events.map((ev, idx) => {
+    const photos = Array.isArray(ev.photos) ? ev.photos : [];
+    const linkedPlates = new Set(photos.map(p => (typeof p === 'object' ? p.plate : '')).filter(Boolean)).size;
+    const coverUrl = resolveS3Url(ev.cover || (photos[0]?.url || photos[0] || ''));
+
+    return `
+      <div class="liquid-glass-dark rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <img src="${escHtml(coverUrl)}" onclick="openImagePreview('${escHtml(coverUrl)}')" class="w-24 sm:w-32 aspect-[16/10] rounded-xl object-cover bg-black border border-white/10 flex-shrink-0 cursor-zoom-in" onerror="this.src='https://placehold.co/320x200/0b0d11/ffffff?text=EVENT'">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-hud bg-white/10 text-white/80 px-2 py-0.5 rounded-full">#${idx + 1}</span>
+              <span class="text-[11px] font-hud text-white/50">${escHtml(ev.date || '未填日期')}</span>
+            </div>
+            <h4 class="text-sm sm:text-base font-bold text-white truncate mt-1">${escHtml(ev.title || '未命名活動')}</h4>
+            <p class="text-xs text-white/50 truncate mt-0.5">${escHtml(ev.location || '台灣')} · ${photos.length} 張相片 · ${linkedPlates} 台關聯車牌</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 md:justify-end flex-shrink-0">
+          <button type="button" onclick="moveEvent('${escHtml(ev.id)}', -1)" ${idx === 0 ? 'disabled' : ''} class="liquid-pill disabled:opacity-30 px-2.5 py-1.5 rounded-xl text-xs text-white cursor-pointer" title="上移">↑</button>
+          <button type="button" onclick="moveEvent('${escHtml(ev.id)}', 1)" ${idx === events.length - 1 ? 'disabled' : ''} class="liquid-pill disabled:opacity-30 px-2.5 py-1.5 rounded-xl text-xs text-white cursor-pointer" title="下移">↓</button>
+          <button type="button" onclick="openEventEditModal('${escHtml(ev.id)}')" class="liquid-pill px-3 py-1.5 rounded-xl text-[11px] text-white cursor-pointer">編輯資訊</button>
+          <a href="/?event=${encodeURIComponent(ev.id)}" target="_blank" class="liquid-pill px-3 py-1.5 rounded-xl text-[11px] text-white/85">相簿 ↗</a>
+          <button type="button" onclick="deleteEvent('${escHtml(ev.id)}', '${escHtml(ev.title || ev.id)}')" class="bg-red-500/10 hover:bg-red-500/25 border border-red-500/25 px-3 py-1.5 rounded-xl text-[11px] text-red-300 cursor-pointer">移除</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function moveEvent(eventId, direction) {
+  try {
+    const res = await callAdminApi('move_event', { eventId, direction });
+    showToast(res.message);
+    await loadDashboard(false);
+  } catch (err) {
+    showToast(err.message, 'err');
+  }
+}
+
+function openEventEditModal(eventId) {
+  const ev = (dashboardData.events || []).find(e => e.id === eventId);
+  if (!ev) return;
+  document.getElementById('edit-ev-id').value = ev.id;
+  document.getElementById('edit-ev-title').value = ev.title || '';
+  document.getElementById('edit-ev-date').value = ev.date || '';
+  document.getElementById('edit-ev-location').value = ev.location || '';
+  document.getElementById('edit-ev-cover').value = ev.cover || '';
+  document.getElementById('edit-ev-desc').value = ev.description || '';
+  document.getElementById('event-edit-modal').classList.remove('hidden');
+}
+
+function closeEventEditModal() {
+  document.getElementById('event-edit-modal').classList.add('hidden');
+}
+
+document.getElementById('event-edit-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('edit-ev-submit');
+  btn.disabled = true;
+  btn.textContent = '儲存中...';
+  try {
+    const res = await callAdminApi('update_event', {
+      eventId: document.getElementById('edit-ev-id').value,
+      title: document.getElementById('edit-ev-title').value,
+      date: document.getElementById('edit-ev-date').value,
+      location: document.getElementById('edit-ev-location').value,
+      cover: document.getElementById('edit-ev-cover').value,
+      description: document.getElementById('edit-ev-desc').value
+    });
+    closeEventEditModal();
+    showToast(res.message);
+    await loadDashboard(false);
+  } catch (err) {
+    showToast(err.message, 'err');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '儲存變更';
+  }
+});
+
+async function deleteEvent(eventId, title) {
+  if (!confirm(`確定要將「${title}」從前台活動列表下架嗎？（S3 裡的原始照片資料夾不會被誤刪）`)) return;
+  try {
+    const res = await callAdminApi('delete_event', { eventId });
+    showToast(res.message);
+    await loadDashboard(false);
+  } catch (err) {
+    showToast(err.message, 'err');
+  }
 }
 </script>
 </body>
