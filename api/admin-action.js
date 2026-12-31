@@ -5,6 +5,9 @@ import {
   DeleteObjectCommand,
   ListObjectsV2Command,
 } from "@aws-sdk/client-s3";
+import crypto from "node:crypto";
+import { hashPin } from "../lib/pin.js";
+import { audit, clearFailures, clientIp, isRateLimited, recordFailure, RATE_LIMIT_MESSAGE } from "../lib/guard.js";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION,
@@ -94,7 +97,7 @@ export default async function handler(req, res) {
   const masterKey = (process.env.ADMIN_MASTER_KEY || "").trim();
   if (!masterKey) {
     return res.status(500).json({
-      error: "尚未在 Vercel 設定 ADMIN_MASTER_KEY 環境變數，請設定後重新部署。",
+      error: "伺服器尚未完成管理設定，請聯絡站方。",
     });
   }
 
@@ -104,11 +107,24 @@ export default async function handler(req, res) {
     ""
   ).trim();
 
-  if (!providedKey || providedKey !== masterKey) {
+  const limitKey = `admin:${clientIp(req)}`;
+  if (isRateLimited(limitKey)) {
+    audit("admin_auth", null, "rate_limited");
+    return res.status(429).json({ error: RATE_LIMIT_MESSAGE });
+  }
+  // 常數時間比較（先雜湊再比，避免長度洩漏）
+  const digest = (v) => crypto.createHash("sha256").update(String(v)).digest();
+  if (!providedKey || !crypto.timingSafeEqual(digest(providedKey), digest(masterKey))) {
+    recordFailure(limitKey);
+    audit("admin_auth", null, "rejected");
     return res.status(403).json({ error: "管理員金鑰錯誤，拒絕存取。" });
   }
+  clearFailures(limitKey);
 
   const { action } = req.body || {};
+  if (action && action !== "verify" && action !== "dashboard") {
+    audit(`admin:${action}`, normalizePlate(req.body?.plate) || null, "invoked");
+  }
 
   try {
     // 1. 驗證登入金鑰
@@ -224,7 +240,10 @@ export default async function handler(req, res) {
       const profile = await getJson(key, null);
       if (!profile) return res.status(404).json({ error: `找不到車牌 ${plate} 的檔案` });
 
-      profile.owner_pin = newPin;
+      if (newPin && !/^\d{4,6}$/.test(newPin)) {
+        return res.status(400).json({ error: "PIN 須為 4-6 碼數字" });
+      }
+      profile.owner_pin = newPin ? hashPin(newPin) : "";
       await putJson(key, profile);
 
       return res.status(200).json({
