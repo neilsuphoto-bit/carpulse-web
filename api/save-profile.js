@@ -1,4 +1,6 @@
 import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { hashPin, verifyPin } from "../lib/pin.js";
+import { audit, clearFailures, clientIp, isRateLimited, recordFailure, RATE_LIMIT_MESSAGE } from "../lib/guard.js";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION,
@@ -177,11 +179,22 @@ export default async function handler(req, res) {
       // 檔案不存在代表全新註冊
     }
 
-    // 2. 權限防護校驗（維持原本車主 PIN 碼保護機制）
+    // 2. 權限防護校驗（PIN 雜湊比對；舊明文驗證成功後於本次寫入自動遷移為雜湊）
+    const limitKey = `pin:${clientIp(req)}:${cleanPlate}`;
     if (existingProfile && existingProfile.owner_pin) {
-      if (!owner_pin || owner_pin !== existingProfile.owner_pin) {
+      if (isRateLimited(limitKey)) {
+        audit('save_profile', cleanPlate, 'rate_limited');
+        return res.status(429).json({ error: RATE_LIMIT_MESSAGE });
+      }
+      if (!verifyPin(existingProfile.owner_pin, owner_pin)) {
+        recordFailure(limitKey);
+        audit('save_profile', cleanPlate, 'pin_rejected');
         return res.status(403).json({ error: '密碼錯誤！此車牌已被其他車主綁定，無法覆蓋編輯。' });
       }
+      clearFailures(limitKey);
+    } else if (owner_pin && !/^\d{4,6}$/.test(String(owner_pin))) {
+      // 新認領 / 重設後重新認領：PIN 須為 4-6 碼數字
+      return res.status(400).json({ error: 'PIN 須為 4-6 碼數字' });
     }
 
     // 3. 若有上傳新的 Base64 大頭貼，自動轉存為 S3 圖檔；未上傳則保留舊頭像
@@ -202,7 +215,8 @@ export default async function handler(req, res) {
       ...(existingProfile || {}),
       ...carData,
       plate: cleanPlate,
-      owner_pin: owner_pin || (existingProfile ? existingProfile.owner_pin : ''),
+      // 新寫入一律存雜湊；未提供 PIN 且既有資料也無 PIN 時維持空值
+      owner_pin: owner_pin ? hashPin(owner_pin) : (existingProfile ? existingProfile.owner_pin || '' : ''),
       avatar: finalAvatar,
       albums: mergedAlbums,
       updatedAt: new Date().toISOString(),
@@ -227,6 +241,7 @@ export default async function handler(req, res) {
       console.error('Sync cars.json Warning:', syncErr);
     }
 
+    audit('save_profile', cleanPlate, 'success');
     return res.status(200).json({
       success: true,
       message: '資料已安全寫入雲端並同步首頁展間',

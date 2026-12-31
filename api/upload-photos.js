@@ -1,4 +1,6 @@
 import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { hashPin, needsPinMigration, verifyPin } from "../lib/pin.js";
+import { audit, clearFailures, clientIp, isRateLimited, recordFailure, RATE_LIMIT_MESSAGE } from "../lib/guard.js";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION,
@@ -134,9 +136,20 @@ export default async function handler(req, res) {
       return res.status(404).json({ error: '找不到該車牌的檔案，請先註冊車主名片' });
     }
 
-    // 3. 嚴格校驗車主 PIN 碼 (防覆蓋/防惡意上傳核心)
-    if (!existingProfile.owner_pin || existingProfile.owner_pin !== owner_pin) {
+    // 3. 嚴格校驗車主 PIN 碼 (防覆蓋/防惡意上傳核心；雜湊比對，舊明文成功後自動遷移)
+    const limitKey = `pin:${clientIp(req)}:${cleanPlate}`;
+    if (isRateLimited(limitKey)) {
+      audit('upload_photos', cleanPlate, 'rate_limited');
+      return res.status(429).json({ error: RATE_LIMIT_MESSAGE });
+    }
+    if (!verifyPin(existingProfile.owner_pin, owner_pin)) {
+      recordFailure(limitKey);
+      audit('upload_photos', cleanPlate, 'pin_rejected');
       return res.status(403).json({ error: '車主管理密碼錯誤，拒絕上傳！' });
+    }
+    clearFailures(limitKey);
+    if (needsPinMigration(existingProfile.owner_pin)) {
+      existingProfile.owner_pin = hashPin(owner_pin);
     }
 
     // 4. 解析 Base64 照片並上傳至 S3 專屬資料夾
@@ -213,6 +226,7 @@ export default async function handler(req, res) {
       console.error('Sync cars.json Warning:', syncErr);
     }
 
+    audit('upload_photos', cleanPlate, 'success');
     return res.status(200).json({
       success: true,
       message: '相簿上傳成功並已同步至首頁展間',

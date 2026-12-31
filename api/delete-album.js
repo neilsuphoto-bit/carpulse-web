@@ -1,4 +1,6 @@
 import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { hashPin, needsPinMigration, verifyPin } from "../lib/pin.js";
+import { audit, clearFailures, clientIp, isRateLimited, recordFailure, RATE_LIMIT_MESSAGE } from "../lib/guard.js";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION,
@@ -148,9 +150,20 @@ export default async function handler(req, res) {
       return res.status(404).json({ error: '找不到該車牌的檔案' });
     }
 
-    // 3. 嚴格校驗密碼
-    if (!existingProfile.owner_pin || existingProfile.owner_pin !== owner_pin) {
+    // 3. 嚴格校驗密碼（雜湊比對，舊明文成功後自動遷移）
+    const limitKey = `pin:${clientIp(req)}:${cleanPlate}`;
+    if (isRateLimited(limitKey)) {
+      audit('delete_album', cleanPlate, 'rate_limited');
+      return res.status(429).json({ error: RATE_LIMIT_MESSAGE });
+    }
+    if (!verifyPin(existingProfile.owner_pin, owner_pin)) {
+      recordFailure(limitKey);
+      audit('delete_album', cleanPlate, 'pin_rejected');
       return res.status(403).json({ error: '密碼錯誤！您無權刪除此相簿。' });
+    }
+    clearFailures(limitKey);
+    if (needsPinMigration(existingProfile.owner_pin)) {
+      existingProfile.owner_pin = hashPin(owner_pin);
     }
 
     // 4. 確保相簿存在並將其從陣列中切除
@@ -184,6 +197,7 @@ export default async function handler(req, res) {
       console.error('Sync cars.json Warning:', syncErr);
     }
 
+    audit('delete_album', cleanPlate, 'success');
     return res.status(200).json({
       success: true,
       message: '相簿已成功刪除並同步首頁封面',
