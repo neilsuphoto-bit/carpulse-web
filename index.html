@@ -537,7 +537,7 @@ tailwind.config = {
       </div>
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <span id="preview-title" class="text-sm font-hud font-bold text-white truncate">BHS0759 // BMW M4</span>
+          <span id="preview-title" class="text-sm font-hud font-bold text-white truncate">車牌 // 車型</span>
           <span id="preview-location" class="text-[10px] bg-white/10 text-white/80 px-2 py-0.5 rounded-full">台北市</span>
         </div>
         <p id="preview-bio" class="text-xs text-white/55 mt-1 truncate">點擊左側圓圈可上傳愛車大頭貼</p>
@@ -560,7 +560,7 @@ tailwind.config = {
 
       <div>
         <label class="block text-[11px] text-white/75 font-medium mb-1">車主管理密碼 (PIN 碼) *</label>
-        <input type="password" id="builder-pin" placeholder="設定 4-6 碼密碼，未來修改名片或上傳相簿驗證用" required class="w-full bg-white/[0.05] border border-white/25 rounded-xl px-3.5 py-2.5 text-white text-sm font-hud tracking-widest focus:outline-none focus:border-white/60">
+        <input type="password" id="builder-pin" placeholder="新建名片請設定 4-6 碼 PIN；編輯既有名片請輸入原 PIN 驗證" required class="w-full bg-white/[0.05] border border-white/25 rounded-xl px-3.5 py-2.5 text-white text-sm font-hud tracking-widest focus:outline-none focus:border-white/60">
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -1170,6 +1170,7 @@ async function loadHomeEvents() {
 
   eventsCache.forEach(ev => {
     const photos = normalizeEventPhotos(ev.photos);
+    const photoCount = photos.length || (Array.isArray(ev.photos) ? ev.photos.length : 0);
     const coverUrl = resolveS3Url(ev.cover || (photos[0] ? photos[0].url : ''));
     const subMeta = [ev.date, ev.location].filter(Boolean).join(' · ');
 
@@ -1178,7 +1179,7 @@ async function loadHomeEvents() {
     card.innerHTML = `
       <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#0b0d11] border border-white/10 group-hover:border-white/30 transition-all duration-300">
         <img src="${coverUrl}" loading="lazy" alt="${ev.title || '車聚活動'}" class="w-full h-full object-cover group-hover:scale-[1.04] transition duration-700" onerror="this.src='https://placehold.co/800x500/0b0d11/ffffff?text=EVENT'">
-        <span class="absolute bottom-2.5 right-2.5 bg-black/55 backdrop-blur-md border border-white/15 text-white/90 text-[10px] font-hud px-2.5 py-0.5 rounded-full">${photos.length} 張</span>
+        <span class="absolute bottom-2.5 right-2.5 bg-black/55 backdrop-blur-md border border-white/15 text-white/90 text-[10px] font-hud px-2.5 py-0.5 rounded-full">${photoCount} 張</span>
       </div>
       <div class="pt-2.5 px-1 flex items-center justify-between gap-2.5">
         <div class="min-w-0">
@@ -1533,7 +1534,7 @@ function resumeSouthAfterHover() {
   }, 450);
 }
 
-// 非同步輕量讀取最新車主 profiles/<車牌>.json 的相簿照片，擴充南區隨機輪播池
+// 非同步輕量讀取最新車主公開資料（經 /api/get-profile，不含 PIN），擴充南區隨機輪播池
 async function enrichSouthSlidesFromProfiles(cars) {
   const targetCars = cars.slice(0, 8);
   const pool = [];
@@ -1549,7 +1550,7 @@ async function enrichSouthSlidesFromProfiles(cars) {
   const results = await Promise.allSettled(
     targetCars.map(async (car) => {
       const cleanPlate = normalizePlate(car.plate);
-      const res = await fetch(`${S3_DOMAIN}/profiles/${cleanPlate}.json?t=${Date.now()}`);
+      const res = await fetch(`/api/get-profile?plate=${encodeURIComponent(cleanPlate)}`);
       if (!res.ok) return null;
       const profile = await res.json();
       return { cleanPlate, car, profile };
@@ -1795,7 +1796,7 @@ async function loadAndShowVault(cleanPlate, pushHistory = true, preserveEventBac
     let hasRegisteredProfile = false;
 
     try {
-      const profileRes = await fetch(`${S3_DOMAIN}/profiles/${cleanPlate}.json?t=${Date.now()}`);
+      const profileRes = await fetch(`/api/get-profile?plate=${encodeURIComponent(cleanPlate)}`);
       if (profileRes.ok) {
         profileData = await profileRes.json();
         hasRegisteredProfile = true;
@@ -1805,6 +1806,7 @@ async function loadAndShowVault(cleanPlate, pushHistory = true, preserveEventBac
     } catch {
       if (localDraft) {
         profileData = JSON.parse(localDraft);
+        delete profileData.owner_pin;
         hasRegisteredProfile = true;
       } else if (LOCAL_MOCK_DB.profiles[cleanPlate]) {
         profileData = LOCAL_MOCK_DB.profiles[cleanPlate];
@@ -1821,14 +1823,8 @@ async function loadAndShowVault(cleanPlate, pushHistory = true, preserveEventBac
       }
     }
 
-    if (localDraft && profileData) {
-      const draftObj = JSON.parse(localDraft);
-      profileData = {
-        ...profileData,
-        ...draftObj,
-        albums: (profileData.albums && profileData.albums.length > 0) ? profileData.albums : (draftObj.albums || [])
-      };
-    }
+    // 伺服器資料為唯一真相：本機 draft 僅在遠端查無資料時作 fallback，
+    // 不再覆蓋遠端內容（避免儲存失敗或舊 draft 造成畫面假更新）。
 
     const ownAlbums = Array.isArray(profileData.albums) ? profileData.albums : [];
     const officialAlbums = collectOfficialAlbumsForPlate(cleanPlate);
@@ -2202,7 +2198,7 @@ bAvatarInput.addEventListener('change', (e) => {
 
 function updateLivePreview() {
   const p = normalizePlate(bPlate.value || 'BHS0759');
-  const m = (bModel.value || 'BMW M4').trim();
+  const m = bModel.value.trim() || '尚未填寫車型';
   const o = bOwner.value.trim();
   const loc = bLocation.value.trim() || '未設定地區';
   const bio = bBio.value.trim() || '點擊左側圓圈可上傳愛車大頭貼';
@@ -2270,7 +2266,7 @@ function buildProfilePayload() {
 }
 
 function downloadCurrentProfileJson() {
-  const payload = buildProfilePayload();
+  const { owner_pin: _omitPin, ...payload } = buildProfilePayload();
   const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
   const dlAnchor = document.createElement('a');
   dlAnchor.setAttribute('href', dataStr);
@@ -2295,12 +2291,9 @@ document.getElementById('garage-builder-form').addEventListener('submit', async 
   btnEl.disabled = true;
   btnEl.textContent = '正在同步至雲端...';
 
-  localStorage.setItem(`thecarfolio_draft_${cleanPlate}`, JSON.stringify(payload));
-  const customList = JSON.parse(localStorage.getItem('thecarfolio_custom_plates') || '[]');
-  if (!customList.includes(cleanPlate)) {
-    customList.push(cleanPlate);
-    localStorage.setItem('thecarfolio_custom_plates', JSON.stringify(customList));
-  }
+  // 先快照本機狀態；API 成功前不寫 draft，避免失敗後畫面殘留未儲存內容
+  const prevDraft = localStorage.getItem(`thecarfolio_draft_${cleanPlate}`);
+  const prevCustomList = localStorage.getItem('thecarfolio_custom_plates');
 
   try {
     const response = await fetch('/api/save-profile', {
@@ -2311,10 +2304,27 @@ document.getElementById('garage-builder-form').addEventListener('submit', async 
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || '連線異常，無法寫入資料');
 
+    // 成功才更新本機 draft（不含 PIN）與自訂車牌清單
+    const { owner_pin: _omitPin, ...publicPayload } = payload;
+    localStorage.setItem(`thecarfolio_draft_${cleanPlate}`, JSON.stringify(publicPayload));
+    const customList = JSON.parse(localStorage.getItem('thecarfolio_custom_plates') || '[]');
+    if (!customList.includes(cleanPlate)) {
+      customList.push(cleanPlate);
+      localStorage.setItem('thecarfolio_custom_plates', JSON.stringify(customList));
+    }
+
     closeGarageBuilder();
     alertBox(`${cleanPlate} 名片已儲存`);
     loadAndShowVault(cleanPlate, true, !!lastOpenedEventId);
   } catch (err) {
+    // 失敗回滾：還原 draft / 清單，並以伺服器資料重載展間，畫面不殘留假更新
+    if (prevDraft === null) localStorage.removeItem(`thecarfolio_draft_${cleanPlate}`);
+    else localStorage.setItem(`thecarfolio_draft_${cleanPlate}`, prevDraft);
+    if (prevCustomList === null) localStorage.removeItem('thecarfolio_custom_plates');
+    else localStorage.setItem('thecarfolio_custom_plates', prevCustomList);
+    if (currentGalleryPlate === cleanPlate) {
+      loadAndShowVault(cleanPlate, false, !!lastOpenedEventId);
+    }
     alertBox(`儲存失敗：${err.message}`);
   } finally {
     btnEl.disabled = false;
@@ -2500,6 +2510,12 @@ function shareProfile() {
     openOwnerModal();
   }
 }
+
+// 必填提示統一繁體（避免瀏覽器依系統語言顯示簡體原生訊息）
+document.querySelectorAll('input[required], textarea[required]').forEach(el => {
+  el.addEventListener('invalid', () => el.setCustomValidity('請填寫這個欄位。'));
+  el.addEventListener('input', () => el.setCustomValidity(''));
+});
 
 function alertBox(msg) {
   const toast = document.createElement('div');
